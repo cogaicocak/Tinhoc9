@@ -228,6 +228,19 @@
         #adminModal > div { max-width: 72rem; } /* bảng quản trị nhiều cột cần rộng hơn max-w-4xl */
         .adm-chk { accent-color: #fff; width: .875rem; height: .875rem; cursor: pointer; vertical-align: middle; }
         .admhide { display: none !important; }
+
+        /* ===== Chế độ bảo trì ===== */
+        .mt-down { position: relative; opacity: .55; }
+        .mt-down::after { content: 'Bảo trì'; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 3px 9px; border-radius: 99px; background: #fff; color: #000; font: 700 9px/1.4 'Barlow', sans-serif; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+        header .mt-down::after { content: ''; top: 2px; left: auto; right: 2px; transform: none; width: 6px; height: 6px; padding: 0; }
+        .mt-btn.mt-active { background: #fff !important; color: #000 !important; }
+        #mtScreen { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, .94); }
+        #mtScreen.hidden { display: none; }
+        body.mt-lock #adminModal { z-index: 160; }
+        body.mt-lock #toast { z-index: 170; }
+        #mtBadge { position: fixed; left: 16px; bottom: 16px; z-index: 40; }
+        #pdfList a.adm-btn { display: inline-block; }
+        #pdfList .pdf-title { overflow-wrap: anywhere; }
         body:not(.is-admin) .adm-only { display: none !important; } /* công cụ quản trị chỉ hiện khi đã đăng nhập admin */
         #confirmModal { z-index: 130; }
         .hides-undo:not(.hidden) ~ #undoBar { visibility: hidden; } /* hộp sửa đang mở thì thanh hoàn tác tạm ẩn, khỏi che nút Lưu trên điện thoại */
@@ -241,6 +254,8 @@
         .qe-head h3 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .qe-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-bottom: 5rem; /* chừa chỗ cho thanh thao tác dính đáy */ }
         .qe-lbl-short { display: none; }
+        /* một công thức KaTeX dài không tự xuống dòng: cho khung chữ cuộn ngang thay vì tràn ra ngoài thẻ */
+        #questionText, #explanationText, #essayQuestionTitle, #essayQuestionDesc, #essayAnswerContent { max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
         .qe-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
         .qe-seg button { padding: .35rem .85rem; border-radius: 9999px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.7); white-space: nowrap; }
         .qe-seg button[aria-selected="true"], .qe-seg button[aria-pressed="true"] { background: #fff; color: #000; }
@@ -408,12 +423,12 @@
                 <i class="fa-solid fa-house text-[10px] text-white"></i>
                 <span>Trang chủ</span>
             </button>
-            <button onclick="app.openUpdatesModal(true)" class="px-3.5 py-1.5 text-xs font-semibold text-white/90 hover:text-white rounded-full morph-btn flex items-center space-x-1.5 shrink-0">
+            <button data-mk="updates" onclick="app.openUpdatesModal(true)" class="px-3.5 py-1.5 text-xs font-semibold text-white/90 hover:text-white rounded-full morph-btn flex items-center space-x-1.5 shrink-0">
                 <i class="fa-solid fa-bell text-[10px] text-white"></i>
                 <span>Cập nhật</span>
                 <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
             </button>
-            <button onclick="app.openMusicPlayerModal()" class="px-3.5 py-1.5 text-xs font-semibold text-white/90 hover:text-white rounded-full morph-btn flex items-center space-x-1.5 shrink-0">
+            <button data-mk="music" onclick="app.openMusicPlayerModal()" class="px-3.5 py-1.5 text-xs font-semibold text-white/90 hover:text-white rounded-full morph-btn flex items-center space-x-1.5 shrink-0">
                 <i class="fa-solid fa-music text-[10px] text-white"></i>
                 <span>Nhạc</span>
             </button>
@@ -574,7 +589,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div onclick="app.startKHTNSpecialExam('random')" class="liquid-glass rounded-[1.75rem] p-8 morph-btn cursor-pointer group flex flex-col justify-between min-h-[220px]">
+            <div data-mk="subjects s:khtn random" onclick="app.startKHTNSpecialExam('random')" class="liquid-glass rounded-[1.75rem] p-8 morph-btn cursor-pointer group flex flex-col justify-between min-h-[220px]">
                 <div class="flex justify-between items-start">
                     <div class="w-12 h-12 rounded-2xl liquid-glass-strong flex items-center justify-center text-white text-xl">
                         <i class="fa-solid fa-atom"></i>
@@ -590,7 +605,7 @@
                 </div>
             </div>
 
-            <div onclick="app.startKHTNSpecialExam('custom')" class="liquid-glass rounded-[1.75rem] p-8 morph-btn cursor-pointer group flex flex-col justify-between min-h-[220px]">
+            <div data-mk="subjects s:khtn s:khtn_custom custom" onclick="app.startKHTNSpecialExam('custom')" class="liquid-glass rounded-[1.75rem] p-8 morph-btn cursor-pointer group flex flex-col justify-between min-h-[220px]">
                 <div class="flex justify-between items-start">
                     <div class="w-12 h-12 rounded-2xl liquid-glass-strong flex items-center justify-center text-white text-xl">
                         <i class="fa-solid fa-file-signature"></i>
@@ -627,6 +642,7 @@
             
             <!-- CONTEXTUAL EDITING BUTTON FOR QUESTIONS IN THIS SUBJECT -->
             <div class="flex items-center space-x-2">
+                <button id="mtHubBtn" type="button" data-mt="" onclick="app.mtToggle(this.dataset.mt)" class="adm-only mt-btn adm-btn liquid-glass morph-btn shrink-0" title="Bảo trì môn này"></button>
                 <button onclick="app.openContextualQuestionManager()" class="adm-only liquid-glass-strong px-4 py-2 rounded-full text-xs font-semibold text-white morph-btn flex items-center space-x-1.5 shrink-0" title="Thêm & Quản lý câu hỏi môn này">
                     <i class="fa-solid fa-pen-to-square"></i>
                     <span class="qe-lbl-long">Quản lý câu hỏi môn này</span><span class="qe-lbl-short">Quản lý</span>
@@ -646,7 +662,7 @@
                 <span>Ôn theo giai đoạn</span>
             </h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div onclick="app.openExamTypeModal('giua_ki_1')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px]">
+                <div data-mk="p:giua_ki_1" onclick="app.openExamTypeModal('giua_ki_1')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px]">
                     <div class="flex justify-between items-start">
                         <div class="w-10 h-10 rounded-xl liquid-glass-strong flex items-center justify-center text-white text-base">
                             <i class="fa-solid fa-pen-clip"></i>
@@ -659,7 +675,7 @@
                     </div>
                 </div>
 
-                <div onclick="app.openExamTypeModal('cuoi_ki_1')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px]">
+                <div data-mk="p:cuoi_ki_1" onclick="app.openExamTypeModal('cuoi_ki_1')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px]">
                     <div class="flex justify-between items-start">
                         <div class="w-10 h-10 rounded-xl liquid-glass-strong flex items-center justify-center text-white text-base">
                             <i class="fa-solid fa-award"></i>
@@ -672,7 +688,7 @@
                     </div>
                 </div>
 
-                <div onclick="app.openExamTypeModal('giua_ki_2')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px]">
+                <div data-mk="p:giua_ki_2" onclick="app.openExamTypeModal('giua_ki_2')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px]">
                     <div class="flex justify-between items-start">
                         <div class="w-10 h-10 rounded-xl liquid-glass-strong flex items-center justify-center text-white text-base">
                             <i class="fa-solid fa-book-bookmark"></i>
@@ -685,7 +701,7 @@
                     </div>
                 </div>
 
-                <div onclick="app.openExamTypeModal('cuoi_ki_2')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px]">
+                <div data-mk="p:cuoi_ki_2" onclick="app.openExamTypeModal('cuoi_ki_2')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px]">
                     <div class="flex justify-between items-start">
                         <div class="w-10 h-10 rounded-xl liquid-glass-strong flex items-center justify-center text-white text-base">
                             <i class="fa-solid fa-graduation-cap"></i>
@@ -698,7 +714,7 @@
                     </div>
                 </div>
 
-                <div onclick="app.openExamTypeModal('tuyen_sinh')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px] sm:col-span-2 lg:col-span-1 border-white/40">
+                <div data-mk="p:tuyen_sinh" onclick="app.openExamTypeModal('tuyen_sinh')" class="liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[160px] sm:col-span-2 lg:col-span-1 border-white/40">
                     <div class="flex justify-between items-start">
                         <div class="w-10 h-10 rounded-xl liquid-glass-strong flex items-center justify-center text-white text-base">
                             <i class="fa-solid fa-bullseye"></i>
@@ -719,7 +735,7 @@
                 <i class="fa-solid fa-list-ul text-white"></i>
                 <span>Hoặc ôn theo từng bài trong sách giáo khoa</span>
             </h4>
-            <div id="lessonGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div id="lessonGridContainer" data-mk="lessons" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
     </div>
 
@@ -780,7 +796,7 @@
                 </div>
             </div>
 
-            <div id="cardModeEssay" onclick="app.startEssayMode()" class="liquid-glass rounded-[1.75rem] p-6 min-h-[340px] flex flex-col justify-between morph-btn cursor-pointer group">
+            <div id="cardModeEssay" data-mk="essay" onclick="app.startEssayMode()" class="liquid-glass rounded-[1.75rem] p-6 min-h-[340px] flex flex-col justify-between morph-btn cursor-pointer group">
                 <div>
                     <div class="w-12 h-12 rounded-2xl liquid-glass flex items-center justify-center text-white text-xl mb-6">
                         <i class="fa-solid fa-note-sticky"></i>
@@ -1068,6 +1084,7 @@
                 </div>
             </div>
             <div class="flex items-center space-x-2">
+                <button type="button" data-mt="music" onclick="app.mtToggle('music')" class="adm-only mt-btn adm-btn liquid-glass morph-btn"></button>
                 <button onclick="app.openAdminAt('music')" class="adm-only px-3.5 py-1.5 rounded-full liquid-glass text-xs font-semibold text-white hover:bg-white/20 morph-btn flex items-center space-x-1.5">
                     <i class="fa-solid fa-sliders"></i>
                     <span>Quản lý nhạc</span>
@@ -1265,7 +1282,7 @@
 
 <!-- MODAL: CHỌN LOẠI ĐỀ THI GIAI ĐOẠN -->
 <div id="examTypeModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-md hidden animate-fadeIn p-4">
-    <div class="liquid-glass modal-morph-enter rounded-[2rem] p-6 lg:p-8 max-w-lg w-full mx-4 space-y-6 shadow-2xl">
+    <div class="liquid-glass modal-morph-enter rounded-[2rem] p-6 lg:p-8 max-w-lg w-full mx-4 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-white/10">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-full liquid-glass-strong flex items-center justify-center text-white text-base">
@@ -1276,12 +1293,15 @@
                     <p class="text-[11px] font-mono text-white/70">Bạn muốn làm kiểu đề nào?</p>
                 </div>
             </div>
-            <button onclick="app.closeExamTypeModal()" class="text-white/60 hover:text-white morph-btn p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="flex items-center gap-2">
+                <button id="mtPeriodBtn" type="button" data-mt="" onclick="app.mtToggle(this.dataset.mt)" class="adm-only mt-btn adm-btn liquid-glass morph-btn"></button>
+                <button onclick="app.closeExamTypeModal()" class="text-white/60 hover:text-white morph-btn p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
         </div>
 
         <div class="space-y-4">
             <!-- Option 1: Self-Prepared/Custom Exam -->
-            <div onclick="app.selectExamTypeOption('custom')" class="liquid-glass rounded-[1.5rem] p-5 cursor-pointer morph-btn group border border-white/20 hover:border-white transition flex items-start space-x-4">
+            <div data-mk="custom" onclick="app.selectExamTypeOption('custom')" class="liquid-glass rounded-[1.5rem] p-5 cursor-pointer morph-btn group border border-white/20 hover:border-white transition flex items-start space-x-4">
                 <div class="w-11 h-11 rounded-2xl liquid-glass-strong flex items-center justify-center text-white text-xl shrink-0 group-hover:scale-110 transition">
                     <i class="fa-solid fa-file-circle-check"></i>
                 </div>
@@ -1291,11 +1311,12 @@
                         <span class="px-2.5 py-0.5 rounded-full liquid-glass text-[9px] font-mono text-white/80">Cố định câu</span>
                     </div>
                     <p class="text-xs text-white/80 font-light leading-relaxed">Làm theo bộ đề tự soạn có sẵn, số câu cố định.</p>
+                    <button type="button" data-mt="custom" onclick="event.stopPropagation(); app.mtToggle('custom')" class="adm-only mt-btn adm-btn liquid-glass morph-btn"></button>
                 </div>
             </div>
 
             <!-- Option 2: Random Subject Questions Exam -->
-            <div onclick="app.selectExamTypeOption('random')" class="liquid-glass rounded-[1.5rem] p-5 cursor-pointer morph-btn group border border-white/20 hover:border-white transition flex items-start space-x-4">
+            <div data-mk="random" onclick="app.selectExamTypeOption('random')" class="liquid-glass rounded-[1.5rem] p-5 cursor-pointer morph-btn group border border-white/20 hover:border-white transition flex items-start space-x-4">
                 <div class="w-11 h-11 rounded-2xl liquid-glass-strong flex items-center justify-center text-white text-xl shrink-0 group-hover:scale-110 transition">
                     <i class="fa-solid fa-shuffle"></i>
                 </div>
@@ -1305,6 +1326,22 @@
                         <span class="px-2.5 py-0.5 rounded-full liquid-glass-strong text-[9px] font-mono text-white font-bold">Tùy chỉnh số câu</span>
                     </div>
                     <p class="text-xs text-white/80 font-light leading-relaxed">Rút ngẫu nhiên từ kho câu hỏi, bạn tự chọn số câu.</p>
+                    <button type="button" data-mt="random" onclick="event.stopPropagation(); app.mtToggle('random')" class="adm-only mt-btn adm-btn liquid-glass morph-btn"></button>
+                </div>
+            </div>
+
+            <!-- Option 3: Đề PDF quản trị viên tải lên -->
+            <div data-mk="pdf" onclick="app.selectExamTypeOption('pdf')" class="liquid-glass rounded-[1.5rem] p-5 cursor-pointer morph-btn group border border-white/20 hover:border-white transition flex items-start space-x-4">
+                <div class="w-11 h-11 rounded-2xl liquid-glass-strong flex items-center justify-center text-white text-xl shrink-0 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <div class="flex-1 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-heading-italic text-2xl text-white group-hover:text-white">Đề PDF</h4>
+                        <span class="px-2.5 py-0.5 rounded-full liquid-glass text-[9px] font-mono text-white/80">Tải về</span>
+                    </div>
+                    <p class="text-xs text-white/80 font-light leading-relaxed">Xem hoặc tải đề dạng PDF để in ra làm trên giấy.</p>
+                    <button type="button" data-mt="pdf" onclick="event.stopPropagation(); app.mtToggle('pdf')" class="adm-only mt-btn adm-btn liquid-glass morph-btn"></button>
                 </div>
             </div>
         </div>
@@ -1312,6 +1349,28 @@
         <div class="text-center pt-2">
             <button onclick="app.closeExamTypeModal()" class="text-xs text-white/60 hover:text-white morph-btn">Đóng</button>
         </div>
+    </div>
+</div>
+
+<!-- MODAL: ĐỀ PDF THEO GIAI ĐOẠN -->
+<div id="pdfModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-md hidden animate-fadeIn p-4" role="dialog" aria-label="Đề PDF">
+    <div class="liquid-glass modal-morph-enter rounded-[2rem] p-6 lg:p-8 max-w-lg w-full mx-4 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full liquid-glass-strong flex items-center justify-center text-white text-base"><i class="fa-solid fa-file-pdf"></i></div>
+                <div>
+                    <h3 class="font-heading-italic text-2xl lg:text-3xl text-white">Đề PDF</h3>
+                    <p id="pdfSub" class="text-[11px] font-mono text-white/70"></p>
+                </div>
+            </div>
+            <button onclick="app.pdfClose()" aria-label="Đóng" class="text-white/60 hover:text-white morph-btn p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <div class="adm-only flex flex-wrap items-center gap-2">
+            <button type="button" onclick="document.getElementById('pdfFile').click()" class="flex-1 py-2.5 rounded-full liquid-glass-strong text-white font-semibold text-xs hover:bg-white hover:text-black morph-btn"><i class="fa-solid fa-upload mr-1"></i><span id="pdfUpLabel">Tải PDF lên</span></button>
+            <input id="pdfFile" type="file" accept="application/pdf,.pdf" multiple class="hidden" onchange="app.pdfUpload(this)">
+            <button type="button" data-mt="pdf" onclick="app.mtToggle('pdf')" class="mt-btn adm-btn liquid-glass morph-btn"></button>
+        </div>
+        <div id="pdfList" class="space-y-2"></div>
     </div>
 </div>
 
@@ -1585,6 +1644,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                 <button role="tab" data-tab="site" onclick="app.admTab('site')" class="adm-btn morph-btn"><i class="fa-solid fa-house mr-1"></i>Trang chủ</button>
                 <button role="tab" data-tab="team" onclick="app.admTab('team')" class="adm-btn morph-btn"><i class="fa-solid fa-users mr-1"></i>Tài khoản</button>
                 <button role="tab" data-tab="backup" onclick="app.admTab('backup')" class="adm-btn morph-btn"><i class="fa-solid fa-database mr-1"></i>Sao lưu</button>
+                <button role="tab" data-tab="maint" onclick="app.admTab('maint')" class="adm-btn morph-btn"><i class="fa-solid fa-screwdriver-wrench mr-1"></i>Bảo trì</button>
             </div>
 
             <div class="flex-1 overflow-y-auto space-y-6 pr-2 py-4">
@@ -1618,7 +1678,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                         <i class="fa-solid fa-font text-white text-sm"></i>
                         <span>Chữ Trên Trang</span>
                     </h4>
-                    <p class="text-xs text-white/70 font-light">Sửa chữ học sinh thấy ở trang kích hoạt, trang chủ và trang Khoa học tự nhiên. Để trống một ô hoặc bấm nút quay lại để dùng chữ gốc.</p>
+                    <p class="text-xs text-white/70 font-light">Sửa chữ học sinh thấy ở trang kích hoạt, trang chủ, trang Khoa học tự nhiên và màn hình bảo trì. Để trống một ô hoặc bấm nút quay lại để dùng chữ gốc.</p>
                     <div id="admTexts" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                     <div class="flex gap-2">
                         <button onclick="app.saveTexts()" class="flex-1 py-2.5 rounded-full liquid-glass-strong text-white font-semibold text-xs hover:bg-white hover:text-black morph-btn">Lưu Chữ Trên Trang</button>
@@ -1718,7 +1778,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                 <div data-adm="subjects" class="space-y-3">
                     <div class="flex items-center justify-between">
                         <h4 class="font-heading-italic text-2xl text-white">Danh Sách Môn</h4>
-                        <button onclick="app.loadSubjects()" class="text-xs text-white hover:underline font-mono whitespace-nowrap"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+                        <span class="flex items-center gap-2 shrink-0 whitespace-nowrap"><button type="button" data-mt="subjects" onclick="app.mtToggle('subjects')" class="mt-btn adm-btn liquid-glass morph-btn"></button><button onclick="app.loadSubjects()" class="text-xs text-white hover:underline font-mono whitespace-nowrap"><i class="fa-solid fa-rotate"></i> Làm mới</button></span>
                     </div>
                     <p class="text-xs text-white/70 font-light">Thứ tự, tên, mô tả, biểu tượng và việc ẩn môn áp dụng cho mọi học sinh. Ẩn chỉ giấu thẻ môn ở trang chủ, câu hỏi vẫn còn. Môn có sẵn chỉ ẩn được; môn tự thêm xóa được khi không còn câu hỏi nào.</p>
                     <div id="adminSubjectOrderList" class="space-y-2"></div>
@@ -1803,7 +1863,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                 <div data-adm="keys" class="liquid-glass p-5 rounded-[1.5rem] space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <h4 class="font-heading-italic text-2xl text-white">Quản Lý Mã Khóa & Tìm Kiếm HWID (<span id="totalKeyCount">0</span>)</h4>
-                        <button onclick="app.loadAdminKeys()" class="text-xs text-white hover:underline font-mono px-2"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+                        <span class="flex items-center gap-2 shrink-0 whitespace-nowrap"><button type="button" data-mt="activate" onclick="app.mtToggle('activate')" class="mt-btn adm-btn liquid-glass morph-btn"></button><button onclick="app.loadAdminKeys()" class="text-xs text-white hover:underline font-mono px-2"><i class="fa-solid fa-rotate"></i> Làm mới</button></span>
                     </div>
                     <p id="keyStats" class="text-[11px] font-mono text-white/70"></p>
 
@@ -1904,7 +1964,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                 <div data-adm="content" class="space-y-2">
                     <div class="flex items-center justify-between">
                         <h4 class="font-heading-italic text-2xl text-white">Bản Cập Nhật Hiện Có (<span id="totalUpdatesCount">0</span>)</h4>
-                        <button onclick="app.loadAdminUpdatesTable()" class="text-xs text-white hover:underline font-mono"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+                        <span class="flex items-center gap-2 shrink-0 whitespace-nowrap"><button type="button" data-mt="updates" onclick="app.mtToggle('updates')" class="mt-btn adm-btn liquid-glass morph-btn"></button><button onclick="app.loadAdminUpdatesTable()" class="text-xs text-white hover:underline font-mono"><i class="fa-solid fa-rotate"></i> Làm mới</button></span>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 text-[11px]">
                         <span class="text-white/70 font-mono">Chọn <b data-selcount="upd" class="text-white">0</b></span>
@@ -1931,7 +1991,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                 <div data-adm="content" class="space-y-3">
                     <div class="flex items-center justify-between">
                         <h4 class="font-heading-italic text-2xl text-white">Câu bị báo lỗi (<span id="totalReportsCount">0</span>)</h4>
-                        <button onclick="app.loadAdminReports()" class="text-xs text-white hover:underline font-mono"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+                        <span class="flex items-center gap-2 shrink-0 whitespace-nowrap"><button type="button" data-mt="report" onclick="app.mtToggle('report')" class="mt-btn adm-btn liquid-glass morph-btn"></button><button onclick="app.loadAdminReports()" class="text-xs text-white hover:underline font-mono"><i class="fa-solid fa-rotate"></i> Làm mới</button></span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         <input type="text" id="repSearch" oninput="app.filterReports()" placeholder="Tìm trong báo lỗi..." aria-label="Tìm báo lỗi" class="adm-in liquid-glass col-span-full">
@@ -2004,7 +2064,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                 <div data-adm="music" class="space-y-3">
                     <div class="flex items-center justify-between">
                         <h4 class="font-heading-italic text-2xl text-white">Thư Viện Nhạc (<span id="adminTotalMusicCount">0</span>)</h4>
-                        <button onclick="app.loadMusicTracks()" class="text-xs text-white hover:underline font-mono"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+                        <span class="flex items-center gap-2 shrink-0 whitespace-nowrap"><button type="button" data-mt="music" onclick="app.mtToggle('music')" class="mt-btn adm-btn liquid-glass morph-btn"></button><button onclick="app.loadMusicTracks()" class="text-xs text-white hover:underline font-mono"><i class="fa-solid fa-rotate"></i> Làm mới</button></span>
                     </div>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         <input type="text" id="mSearch" oninput="app.musRefilter()" placeholder="Tìm tên, tác giả, link, lời..." aria-label="Tìm bài hát" class="adm-in liquid-glass col-span-full">
@@ -2088,6 +2148,15 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                 </div>
 
                 <!-- SAO LƯU DỮ LIỆU -->
+                <div data-adm="maint" class="liquid-glass p-5 rounded-[1.5rem] space-y-3">
+                    <h4 class="font-heading-italic text-2xl text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-screwdriver-wrench text-white text-sm"></i>
+                        <span>Bảo Trì</span>
+                    </h4>
+                    <p class="text-xs text-white/70 font-light">Bật mục nào thì học sinh không dùng được mục đó cho tới khi bạn mở lại. Tài khoản quản trị vẫn vào bình thường. Máy đang mở web sẽ cập nhật sau tối đa 30 giây. Lời nhắn ở màn hình bảo trì toàn web sửa được ở tab Trang chủ, mục Chữ Trên Trang.</p>
+                    <div id="mtList" class="space-y-4"></div>
+                </div>
+
                 <div data-adm="backup" class="liquid-glass p-5 rounded-[1.5rem] space-y-3">
                     <h4 class="font-heading-italic text-2xl text-white flex items-center space-x-2">
                         <i class="fa-solid fa-database text-white text-sm"></i>
@@ -2098,6 +2167,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                         <label class="flex items-center gap-2 text-white/90"><input type="checkbox" value="questions" checked class="adm-chk">Câu hỏi</label>
                         <label class="flex items-center gap-2 text-white/90"><input type="checkbox" value="music_tracks" checked class="adm-chk">Nhạc</label>
                         <label class="flex items-center gap-2 text-white/90"><input type="checkbox" value="app_updates" checked class="adm-chk">Bản cập nhật</label>
+                        <label class="flex items-center gap-2 text-white/90"><input type="checkbox" value="pdf_files" checked class="adm-chk">Danh sách đề PDF</label>
                         <label class="flex items-center gap-2 text-white/90"><input type="checkbox" value="app_settings" checked class="adm-chk">Cài đặt trang (tiêu đề, môn học, chữ)</label>
                         <label class="flex items-center gap-2 text-white/90"><input type="checkbox" value="keys" checked class="adm-chk">Mã khóa</label>
                         <label class="flex items-center gap-2 text-white/90"><input type="checkbox" value="reports" checked class="adm-chk">Báo lỗi</label>
@@ -2140,6 +2210,18 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
 </div>
 
 <!-- NOTIFICATION TOAST -->
+<!-- MÀN HÌNH BẢO TRÌ TOÀN WEB (tài khoản quản trị không bị chặn) -->
+<div id="mtScreen" class="hidden animate-fadeIn" role="alertdialog" aria-modal="true" aria-labelledby="mtTitle">
+    <div class="liquid-glass modal-morph-enter rounded-[2rem] p-8 max-w-md w-full text-center space-y-4 shadow-2xl">
+        <div class="w-14 h-14 rounded-full liquid-glass-strong flex items-center justify-center text-white text-2xl mx-auto"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <h2 id="mtTitle" class="font-heading-italic text-3xl text-white" data-t="mt_title" data-tl="Tiêu đề màn hình bảo trì">Web đang bảo trì</h2>
+        <p class="text-xs text-white/80 font-light leading-relaxed" data-t="mt_desc" data-tl="Lời nhắn khi bảo trì">Mình đang sửa lỗi và nâng cấp. Bạn quay lại sau ít phút nhé.</p>
+        <button onclick="app.mtLoad().then(() => app.mtOn('all') && app.showToast('Web vẫn đang bảo trì.', 'info'))" class="w-full py-3 rounded-full liquid-glass-strong text-white font-semibold text-xs hover:bg-white hover:text-black morph-btn">Thử lại</button>
+        <button onclick="app.openAdminLoginModal()" class="text-xs text-white/60 hover:text-white morph-btn">Quản trị viên đăng nhập</button>
+    </div>
+</div>
+<button id="mtBadge" type="button" onclick="app.openAdminAt('maint')" class="adm-only hidden liquid-glass-strong px-3.5 py-1.5 rounded-full text-xs font-semibold text-white morph-btn"></button>
+
 <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="liquid-glass px-5 py-3.5 rounded-full shadow-2xl flex items-center space-x-3 border border-white/30">
         <div id="toastIcon" class="w-7 h-7 rounded-full liquid-glass-strong text-white flex items-center justify-center text-xs">
@@ -2339,7 +2421,8 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
         global: {
             fetch: (url, options = {}) => {
-                if (!adminToken) return fetch(url, options);
+                // Kho tệp (Storage) không cần token: quyền tải lên / xóa đi qua pdf_ticket
+                if (!adminToken || String(url).includes('/storage/v1/')) return fetch(url, options);
                 const headers = new Headers(options.headers);
                 headers.set('x-admin-token', adminToken);
                 return fetch(url, { ...options, headers });
@@ -3361,8 +3444,10 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             window.addEventListener('beforeunload', e => { if (this.qe?.edit?.form.dirty() || this.qeQuickEd?.dirty()) { e.preventDefault(); e.returnValue = ''; } }); // đang sửa dở thì hỏi trước khi rời trang
             document.querySelectorAll('select[data-units]').forEach(sel => { sel.innerHTML = UNIT_OPTS; sel.value = sel.dataset.units; });
             this.loadLocalStorage();
-            this.restoreAdminSession().catch(() => {}).then(() => this.checkInitialAccess());
-            this.checkLatestUpdatePopup();
+            // Bảo trì: hỏi server lúc mở trang, sau đó mỗi 30 giây và khi quay lại tab
+            this.restoreAdminSession().catch(() => {}).then(() => { this.checkInitialAccess(); return this.mtLoad(); }).catch(() => {}).then(() => this.checkLatestUpdatePopup());
+            setInterval(() => document.hidden || this.mtLoad(), 30000);
+            document.addEventListener('visibilitychange', () => document.hidden || this.mtLoad());
             this.loadHeroSettings();
             this.initAudioPlayer();
             this.loadMusicTracks();
@@ -3683,6 +3768,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         async openMusicPlayerModal() {
             soundEngine.play('click');
+            if (this.mtBlock('music')) return;
             if (!(await this.verifyActivationState())) {
                 this.showToast("Hãy kích hoạt key trước khi mở nhạc.", "info");
                 return;
@@ -4195,6 +4281,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             if (error || !data) return null;
             this.cfg = Object.fromEntries(data.map(r => [r.key, r.value]));
             this.applyTexts();
+            this.mtApply();
             return this.cfg;
         }
 
@@ -4269,6 +4356,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             for (const t of want) {
                 note.textContent = `Đang tải ${t}...`;
                 const { data, error } = t === 'app_settings' ? await supabaseClient.from(t).select('*') : await fetchAllRows(() => supabaseClient.from(t).select('*'));
+                if (error && t === 'pdf_files') continue; // chưa chạy pdf.sql thì bỏ qua mục này
                 if (!this.ok(error)) { note.textContent = ''; return; }
                 tables[t] = data;
             }
@@ -4364,6 +4452,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         async checkLatestUpdatePopup() {
             if (!(await this.isAccessGranted())) return;
+            if (this.mtHit('all', 'updates')) return;
             const updates = await this.loadAppUpdates();
             if (!updates || updates.length === 0) return;
 
@@ -4520,6 +4609,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         async openUpdatesModal(manualClick = false, latestUpdateId = null) {
             soundEngine.play('click');
+            if (this.mtBlock('updates')) return;
             if (!(await this.verifyActivationState())) {
                 this.showToast("Hãy kích hoạt key trước.", "info");
                 return;
@@ -4606,6 +4696,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
                         ${b(`subjMove('${id}',1)`, 'fa-arrow-down', '', `title="Xuống" aria-label="Xuống"${i < n - 1 ? '' : ' disabled'}`)}
                         ${b(`subjEdit('${id}')`, 'fa-pen', 'Sửa')}
                         ${b(`subjHide('${id}')`, s.hidden ? 'fa-eye' : 'fa-eye-slash', s.hidden ? 'Hiện' : 'Ẩn')}
+                        <button type="button" data-mt="s:${id}" onclick="app.mtToggle('s:${id}')" class="mt-btn adm-btn liquid-glass morph-btn"></button>
                         ${s.isGroup ? '' : b(`subjQs('${id}')`, 'fa-list-check', 'Câu hỏi')}
                         ${dirty ? b(`subjReset('${id}')`, 'fa-rotate-left', 'Mặc định') : ''}
                         ${s.custom ? b(`subjDelete('${id}')`, 'fa-trash-can', 'Xóa') : ''}
@@ -4616,6 +4707,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             box.innerHTML = T.map((x, i) => row(x, i, T.length)).join('')
                 + '<p class="text-[11px] font-mono text-white/60 pt-2">Phân môn bên trong thẻ Khoa học tự nhiên 9:</p>'
                 + B.map((x, i) => row(x, i, B.length)).join('');
+            this.mtApply();
         }
 
         // Ghi cấu hình lên app_settings rồi vẽ lại; lỗi (RLS, mất mạng) thì nạp lại bản trên server để màn hình khỏi lệch
@@ -4701,6 +4793,8 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const { count, error } = await supabaseClient.from('questions').select('*', { count: 'exact', head: true }).eq('subject', id);
             if (!this.ok(error)) return;
             if (count) return this.showToast(`Môn "${s.name}" còn ${count} câu hỏi. Bấm "Câu hỏi" để chuyển sang môn khác hoặc xóa hết rồi mới xóa môn.`, 'info');
+            const pdf = await supabaseClient.from('pdf_files').select('*', { count: 'exact', head: true }).eq('subject', id);
+            if (pdf.count) return this.showToast(`Môn "${s.name}" còn ${pdf.count} đề PDF. Xóa hết đề PDF rồi mới xóa môn.`, 'info');
             this.showCustomConfirm('Xóa môn học', `Xóa môn "${s.name}" khỏi trang chủ? Môn đang trống nên không mất câu hỏi nào.`, () => {
                 const c = this.subjCfg();
                 c.custom = c.custom.filter(x => x.id !== id); c.order = c.order.filter(x => x !== id);
@@ -4728,7 +4822,8 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             await this.loadCfg(); // thứ tự, tên, môn ẩn / tự thêm do admin đặt
             // Đếm bằng truy vấn count (không tải dòng về, không bị giới hạn 1000 dòng)
             const ids = this.leafSubjects().map(s => s.id);
-            const results = await Promise.all(ids.map(id => supabaseClient.from('questions').select('*', { count: 'exact', head: true }).eq('subject', id)));
+            const [pdfs, ...results] = await Promise.all([supabaseClient.from('pdf_files').select('subject'), ...ids.map(id => supabaseClient.from('questions').select('*', { count: 'exact', head: true }).eq('subject', id))]);
+            const pdfSubjects = new Set((pdfs.data || []).map(r => r.subject)); // môn mới chỉ có đề PDF vẫn phải vào được
             const counts = this.subjCounts = {};
             ids.forEach((id, i) => { counts[id] = results[i].count || 0; });  
 
@@ -4740,7 +4835,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             subjectList.forEach(subj => {  
                 let totalCount = subj.isGroup ? ((counts['hoahoc'] || 0) + (counts['vatly'] || 0) + (counts['sinhhoc'] || 0) + (counts['khtn_custom'] || 0)) : (counts[subj.id] || 0);
                 counts[subj.id] = totalCount;
-                const isLocked = totalCount === 0;  
+                const isLocked = totalCount === 0 && !(subj.isGroup ? ['hoahoc', 'vatly', 'sinhhoc', 'khtn_custom'] : [subj.id]).some(i => pdfSubjects.has(i));  
 
                 const card = document.createElement('div');  
                 if (isLocked && !isAdmin) {  
@@ -4758,7 +4853,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
                             <div class="w-12 h-12 rounded-2xl liquid-glass flex items-center justify-center text-white text-xl">  
                                 <i class="fa-solid ${subj.icon}"></i>  
                             </div>  
-                            ${isLocked && !isAdmin ? `<span class="px-3 py-1 rounded-full liquid-glass text-[10px] font-mono text-white/60">Đã khóa</span>` : (isLocked && isAdmin ? `<span class="px-3 py-1 rounded-full liquid-glass-strong text-[10px] font-mono text-white font-bold">Admin mở khóa</span>` : `<span class="px-3 py-1 rounded-full liquid-glass-strong text-[10px] font-mono text-white font-bold">${totalCount} Câu</span>`)}  
+                            ${isLocked && !isAdmin ? `<span class="px-3 py-1 rounded-full liquid-glass text-[10px] font-mono text-white/60">Đã khóa</span>` : (isLocked && isAdmin ? `<span class="px-3 py-1 rounded-full liquid-glass-strong text-[10px] font-mono text-white font-bold">Admin mở khóa</span>` : `<span class="px-3 py-1 rounded-full liquid-glass-strong text-[10px] font-mono text-white font-bold">${totalCount ? totalCount + ' Câu' : 'Đề PDF'}</span>`)}  
                         </div>  
                         <h3 class="font-heading-italic text-3xl text-white group-hover:text-white transition leading-tight">${escapeHtml(subj.name)}</h3>  
                         <p class="text-xs text-white/80 font-light mt-2 leading-relaxed">${isLocked && !isAdmin ? 'Phần nội dung này đang cập nhật.' : (isLocked && isAdmin ? 'Môn chưa mở - Admin có quyền truy cập quản lý câu hỏi.' : escapeHtml(subj.desc || 'Hệ thống câu hỏi ôn tập đám mây.'))}</p>  
@@ -4768,14 +4863,17 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
                         <span class="flex items-center group-hover:translate-x-1 transition">${isLocked && !isAdmin ? 'Khóa' : 'Vào'} <i class="fa-solid fa-arrow-right ml-1.5"></i></span>  
                     </div>  
                 `;  
+                card.dataset.mk = `subjects s:${subj.id}`;
                 fragment.appendChild(card);  
             });  
             container.appendChild(fragment);
+            this.mtApply();
             this.renderAdminSubjectOrderList();
         }  
 
         async openKHTNBranchView() {
             soundEngine.play('click');
+            if (this.mtBlock('subjects', 's:khtn')) return;
             if (!(await this.verifyActivationState())) return;
             document.getElementById('viewHome')?.classList.add('hidden');
             const container = document.getElementById('khtnBranchesContainer');
@@ -4787,6 +4885,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
                 const card = document.createElement('div');
                 card.className = "liquid-glass rounded-[1.75rem] p-6 morph-btn cursor-pointer group flex flex-col justify-between min-h-[200px]";
                 card.onclick = () => this.selectSubject(branch.id, branch.name, true);
+                card.dataset.mk = `subjects s:khtn s:${branch.id}`;
                 card.innerHTML = `
                     <div>
                         <div class="w-10 h-10 rounded-2xl liquid-glass flex items-center justify-center text-white text-lg mb-4">
@@ -4804,10 +4903,12 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             });
             container.appendChild(fragment);
             document.getElementById('viewKHTNBranch')?.classList.remove('hidden');
+            this.mtApply();
         }
 
         async startKHTNSpecialExam(examType) {
             soundEngine.play('click');
+            if (this.mtBlock('subjects', 's:khtn', examType)) return;
             if (!(await this.verifyActivationState())) return;
             if (examType === 'custom') {
                 this.selectSubject('khtn_custom', 'Khoa Học Tự Nhiên (Đề Tự Soạn)');
@@ -4858,6 +4959,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         async selectSubject(subjectId, subjectName, fromKHTN = false) {  
             soundEngine.play('click');  
+            if (this.mtBlock(...this.subjKeys(subjectId))) return;
             if (!(await this.verifyActivationState())) return;
             this.activeSubject = subjectId;  
             this.activeSubjectName = subjectName;  
@@ -4897,7 +4999,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
             const cardAll = document.createElement('div');  
             cardAll.className = "liquid-glass rounded-[1.75rem] p-5 morph-btn cursor-pointer group flex flex-col justify-between min-h-[150px]";  
-            cardAll.onclick = () => this.selectLesson('all_lessons');  
+            cardAll.onclick = () => this.mtBlock(...this.subjKeys(this.activeSubject), 'lessons') || this.selectLesson('all_lessons');  
             cardAll.innerHTML = `  
                 <div>
                     <div class="w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-white text-base mb-3">  
@@ -4918,7 +5020,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
                 const s = qeStats(this.rawSubjectQuestions.filter(i => i.lesson_num === lNum));
                 const card = document.createElement('div');
                 card.className = "liquid-glass rounded-[1.75rem] p-5 morph-btn cursor-pointer group flex flex-col justify-between min-h-[150px]";
-                card.onclick = () => this.selectLesson(lNum);
+                card.onclick = () => this.mtBlock(...this.subjKeys(this.activeSubject), 'lessons') || this.selectLesson(lNum);
 
                 card.innerHTML = `
                     <div>
@@ -4939,6 +5041,8 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             });
             container.appendChild(fragment);
 
+            document.getElementById('mtHubBtn').dataset.mt = 's:' + this.activeSubject;
+            this.mtApply();
             document.getElementById('viewExamPeriodHub')?.classList.remove('hidden');  
         }  
 
@@ -5781,8 +5885,204 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             return [...this.getSubjectList().filter(x => !x.isGroup), ...this.branchList(), { id: 'khtn_custom', name: 'KHTN (Đề tự soạn)', olds: ['Khoa Học Tự Nhiên (Đề Tự Soạn)'] }];
         }
 
+        // ===== Bảo trì: mỗi công tắc là một dòng app_settings 'mt:<khóa>' = '1'. Tài khoản quản trị không bị chặn. =====
+        // shortcut: chỉ chặn ở giao diện, đủ để học sinh không dùng lúc đang sửa; muốn chặn cả người cố ý thì thêm policy trên Supabase
+        mtOn(k) { return this.cfg?.['mt:' + k] === '1'; }
+        mtHit(...keys) { return !this.currentLoggedInUser && keys.some(k => this.mtOn(k)); }
+        mtBlock(...keys) {
+            const hit = this.mtHit('all', ...keys);
+            if (hit) this.showToast('Phần này đang bảo trì, bạn quay lại sau nhé.', 'info');
+            return hit;
+        }
+        subjKeys(id) {
+            if (id?.startsWith('nb_')) return ['study']; // ôn câu sai / câu đã lưu gom từ nhiều môn
+            return ['subjects', 's:' + id, ...(['hoahoc', 'vatly', 'sinhhoc', 'khtn_custom'].includes(id) ? ['s:khtn'] : [])];
+        }
+
+        async mtLoad() {
+            const { data, error } = await supabaseClient.from('app_settings').select('key,value').like('key', 'mt:%');
+            if (error || !data) return; // mất mạng thì giữ trạng thái đang có
+            const cfg = this.cfg ||= {};
+            Object.keys(cfg).filter(k => k.startsWith('mt:')).forEach(k => delete cfg[k]);
+            data.forEach(r => cfg[r.key] = r.value);
+            this.mtApply();
+        }
+
+        // Vẽ lại mọi nhãn, nút theo công tắc hiện tại và khóa / mở những gì cần
+        mtApply() {
+            const $ = id => document.getElementById(id);
+            document.querySelectorAll('[data-mk]').forEach(e => e.classList.toggle('mt-down', e.dataset.mk.split(' ').some(k => this.mtOn(k))));
+            document.querySelectorAll('[data-mt]').forEach(b => {
+                const on = this.mtOn(b.dataset.mt);
+                b.classList.toggle('mt-active', on);
+                b.setAttribute('aria-pressed', on);
+                b.innerHTML = `<i class="fa-solid fa-screwdriver-wrench"></i> ${on ? 'Đang bảo trì' : 'Bảo trì'}`;
+            });
+            const n = Object.keys(this.cfg || {}).filter(k => k.startsWith('mt:') && this.cfg[k] === '1').length;
+            const badge = $('mtBadge'); // nhắc admin còn mục chưa mở lại
+            if (badge) {
+                badge.classList.toggle('hidden', !this.currentLoggedInUser || !n);
+                badge.innerHTML = `<i class="fa-solid fa-screwdriver-wrench mr-1"></i>Đang bảo trì ${n} mục`;
+            }
+            if (this.mtHit('all', 'music')) {
+                if (this.isPlayingMusic) this.fadeOutPause();
+                $('musicPlayerModal')?.classList.add('hidden');
+            }
+            if (this.mtHit('all', 'pdf')) $('pdfModal')?.classList.add('hidden');
+            this.mtLock(this.mtHit('all'));
+        }
+
+        // Khóa / mở toàn web. Đang làm bài thì dừng đồng hồ, mở lại thì bù đúng thời gian đã khóa.
+        mtLock(lock) {
+            if (lock === !!this.mtLocked) return;
+            this.mtLocked = lock;
+            document.body.classList.toggle('mt-lock', lock);
+            document.getElementById('mtScreen')?.classList.toggle('hidden', !lock);
+            for (const el of document.body.children) if (!['mtScreen', 'adminModal', 'toast'].includes(el.id)) el.inert = lock;
+            const taking = !document.getElementById('viewQuiz')?.classList.contains('hidden') && !this.isSubmitted;
+            if (lock) { this.mtSince = Date.now(); if (taking) clearInterval(this.timerInterval); }
+            else if (taking && this.deadlineTime) { this.deadlineTime += Date.now() - this.mtSince; this.startTimer(); }
+        }
+
+        async mtToggle(key) {
+            soundEngine.play('click');
+            if (!this.currentLoggedInUser) return;
+            const on = !this.mtOn(key), value = on ? '1' : '0';
+            const run = async () => {
+                const { error } = await supabaseClient.from('app_settings').upsert({ key: 'mt:' + key, value });
+                if (!this.ok(error)) return;
+                (this.cfg ||= {})['mt:' + key] = value;
+                this.mtApply();
+                this.showToast(on ? 'Đã bật bảo trì.' : 'Đã mở lại.');
+            };
+            if (on && key === 'all') this.showCustomConfirm('Bảo trì toàn bộ web', 'Mọi học sinh sẽ thấy màn hình bảo trì cho tới khi bạn mở lại. Tài khoản quản trị vẫn vào bình thường.', run);
+            else await run();
+        }
+
+        mtRender() {
+            const box = document.getElementById('mtList');
+            if (!box) return;
+            const subjects = [...this.getSubjectList(), ...this.branchList(), { id: 'khtn_custom', name: 'KHTN (Đề tự soạn)' }];
+            const groups = [
+                ['Toàn bộ', [['all', 'Toàn bộ web (cả máy chủ)']]],
+                ['Môn học', [['subjects', 'Tất cả môn học'], ...subjects.map(x => ['s:' + x.id, x.name])]],
+                ['Đề và bài học', [...Object.entries(QE_PERIOD).map(([k, v]) => ['p:' + k, v]), ['custom', 'Đề tự soạn'], ['random', 'Đề ngẫu nhiên'], ['pdf', 'Đề PDF'], ['lessons', 'Ôn theo bài'], ['essay', 'Tự luận'], ['search', 'Tìm câu hỏi']]],
+                ['Tiện ích', [['music', 'Nhạc'], ['updates', 'Thông báo cập nhật'], ['report', 'Báo câu sai'], ['study', 'Sổ câu sai và tiến độ'], ['activate', 'Kích hoạt key']]]
+            ];
+            box.innerHTML = groups.map(([title, items]) => `<div class="space-y-2"><p class="text-[11px] font-mono text-white/60">${title}</p>${items.map(([k, name]) => `<div class="flex items-center justify-between gap-2 p-3 rounded-xl liquid-glass text-xs"><span class="font-bold text-white">${escapeHtml(name)}</span><button type="button" data-mt="${k}" onclick="app.mtToggle('${k}')" class="mt-btn adm-btn liquid-glass morph-btn"></button></div>`).join('')}</div>`).join('');
+            this.mtApply();
+        }
+
+        // ===== Đề PDF theo môn + giai đoạn: bảng pdf_files và kho 'pdfs' (chạy pdf.sql) =====
+        pdfOpen(period) {
+            this.pdfPeriod = period;
+            document.getElementById('pdfSub').textContent = `${this.activeSubjectName} · ${QE_PERIOD[period] || ''}`;
+            document.getElementById('pdfModal').classList.remove('hidden');
+            this.pdfLoad();
+        }
+
+        pdfClose() {
+            soundEngine.play('click');
+            document.getElementById('pdfModal').classList.add('hidden');
+        }
+
+        pdfUrl(p, download) {
+            return `${SUPABASE_URL}/storage/v1/object/public/pdfs/${encodeURIComponent(p.path)}` + (download ? `?download=${encodeURIComponent(p.title + '.pdf')}` : '');
+        }
+
+        async pdfLoad() {
+            const box = document.getElementById('pdfList'), period = this.pdfPeriod, subject = this.activeSubject;
+            const note = text => `<p class="text-center py-6 text-white/60 font-mono text-xs">${text}</p>`;
+            this.pdfRows = [];
+            box.innerHTML = note('Đang tải danh sách...');
+            const { data, error } = await supabaseClient.from('pdf_files').select('*').eq('subject', subject).eq('period', period).order('created_at', { ascending: false });
+            if (period !== this.pdfPeriod || subject !== this.activeSubject) return; // đã mở mục khác trong lúc chờ
+            if (error) {
+                console.error(error);
+                box.innerHTML = note(this.currentLoggedInUser ? 'Chưa đọc được danh sách. Hãy chạy file pdf.sql trong Supabase.' : 'Chưa tải được danh sách, bạn thử lại sau nhé.');
+                return;
+            }
+            this.pdfRows = data;
+            this.pdfRender();
+        }
+
+        pdfRender() {
+            const box = document.getElementById('pdfList');
+            box.innerHTML = this.pdfRows.map(p => `<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl liquid-glass text-xs" data-pdf="${p.id}">
+                    <div class="flex-1">
+                        <p class="pdf-title font-bold text-white">${escapeHtml(p.title)}</p>
+                        <p class="text-[10px] font-mono text-white/60">${(p.size / 1048576).toFixed(1)} MB · ${new Date(p.created_at).toLocaleDateString('vi-VN')}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="${escapeHtml(this.pdfUrl(p))}" target="_blank" rel="noopener" class="adm-btn liquid-glass morph-btn"><i class="fa-solid fa-eye"></i> Xem</a>
+                        <a href="${escapeHtml(this.pdfUrl(p, true))}" class="adm-btn liquid-glass-strong morph-btn"><i class="fa-solid fa-download"></i> Tải về</a>
+                        <button type="button" onclick="app.pdfRename('${p.id}')" class="adm-only adm-ico liquid-glass" title="Đổi tên" aria-label="Đổi tên"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" onclick="app.pdfDelete('${p.id}')" class="adm-only adm-ico liquid-glass" title="Xóa" aria-label="Xóa"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </div>`).join('') || '<p class="text-center py-6 text-white/60 font-mono text-xs">Chưa có đề PDF cho giai đoạn này.</p>';
+        }
+
+        // Xin vé cho đúng một tệp trước khi tải lên / xóa trong kho
+        async pdfTicket(path) { return this.ok((await supabaseClient.rpc('pdf_ticket', { p_path: path })).error); }
+
+        async pdfUpload(input) {
+            const files = [...input.files], label = document.getElementById('pdfUpLabel'), subject = this.activeSubject, period = this.pdfPeriod;
+            const store = supabaseClient.storage.from('pdfs');
+            input.value = '';
+            let done = 0;
+            for (const [i, f] of files.entries()) {
+                if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)) { this.showToast(`"${f.name}" không phải PDF.`, 'info'); continue; }
+                if (f.size > 20 * 1048576) { this.showToast(`"${f.name}" lớn hơn 20 MB.`, 'info'); continue; }
+                label.textContent = `Đang tải ${i + 1}/${files.length}...`;
+                const path = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, '0')).join('') + '.pdf';
+                if (!(await this.pdfTicket(path))) break;
+                // ép đúng loại: vài máy điện thoại đưa tệp không kèm type, kho sẽ từ chối
+                if (!this.ok((await store.upload(path, new Blob([f], { type: 'application/pdf' }))).error)) break;
+                const title = f.name.replace(/\.pdf$/i, '').trim().slice(0, 150) || 'Đề PDF';
+                const { error } = await supabaseClient.from('pdf_files').insert({ subject, period, title, path, size: f.size });
+                if (!this.ok(error)) { await store.remove([path]); break; }
+                done++;
+            }
+            label.textContent = 'Tải PDF lên';
+            if (done) this.showToast(`Đã tải lên ${done} đề.`);
+            this.pdfLoad();
+        }
+
+        pdfRename(id) {
+            const row = this.pdfRows.find(p => p.id === id), el = document.querySelector(`#pdfList [data-pdf="${id}"] .pdf-title`);
+            if (!row || !el) return;
+            const inp = document.createElement('input');
+            inp.className = 'adm-in liquid-glass font-bold w-full';
+            inp.value = row.title; inp.maxLength = 150; inp.setAttribute('aria-label', 'Tên đề');
+            el.replaceWith(inp); inp.focus(); inp.select();
+            inp.onkeydown = e => { if (e.key === 'Escape') inp.value = row.title; if (e.key === 'Enter' || e.key === 'Escape') inp.blur(); };
+            inp.onblur = async () => {
+                const title = inp.value.trim();
+                if (title && title !== row.title) {
+                    const { data, error } = await supabaseClient.from('pdf_files').update({ title }).eq('id', id).select('id');
+                    if (this.ok(error)) data.length ? row.title = title : this.showToast('Chưa đổi được tên, hãy đăng nhập lại.', 'info');
+                }
+                this.pdfRender();
+            };
+        }
+
+        pdfDelete(id) {
+            const row = this.pdfRows.find(p => p.id === id);
+            if (!row) return;
+            this.showCustomConfirm('Xóa đề PDF', `Xóa "${row.title}"? Học sinh sẽ không tải được đề này nữa.`, async () => {
+                if (!(await this.pdfTicket(row.path))) return;
+                // xóa dòng trước: lỡ xóa tệp lỗi thì chỉ còn tệp thừa, không còn link hỏng trên trang
+                const { data, error } = await supabaseClient.from('pdf_files').delete().eq('id', id).select('id');
+                if (this.ok(error) && data.length && this.ok((await supabaseClient.storage.from('pdfs').remove([row.path])).error)) this.showToast('Đã xóa đề.');
+                this.pdfLoad();
+            });
+        }
+
         openExamTypeModal(periodKey) {
             soundEngine.play('click');
+            if (this.mtBlock(...this.subjKeys(this.activeSubject), 'p:' + periodKey)) return;
+            document.getElementById('mtPeriodBtn').dataset.mt = 'p:' + periodKey;
+            this.mtApply();
             this.selectedExamPeriodKey = periodKey;
             
             let periodNames = {
@@ -5806,8 +6106,10 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         selectExamTypeOption(type) {
             soundEngine.play('click');
-            document.getElementById('examTypeModal')?.classList.add('hidden');
             const periodKey = this.selectedExamPeriodKey;
+            if (this.mtBlock(...this.subjKeys(this.activeSubject), 'p:' + periodKey, type)) return;
+            document.getElementById('examTypeModal')?.classList.add('hidden');
+            if (type === 'pdf') return this.pdfOpen(periodKey);
 
             if (type === 'custom') {
                 let filteredItems = this.rawSubjectQuestions.filter(i => i.exam_period === periodKey);
@@ -5886,6 +6188,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
         spin(f, k = 'go') { f.classList.remove('tick', 'go'); void f.offsetWidth; f.classList.add(k); }
 
         searchQuestions(term) {
+            if (this.mtBlock(...this.subjKeys(this.activeSubject), 'search')) return;
             const k = fold(term).trim();
             if (k.length < 2) return this.showToast('Gõ ít nhất 2 chữ để tìm.', 'info');
             this.selectLesson('all_lessons'); // gom cả môn vào subjectData
@@ -5972,6 +6275,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
         }  
 
         async submitLockWallKey() {
+            if (this.mtBlock('activate')) return;
             soundEngine.play('click');
             const inputKey = document.getElementById('lockKeyInput')?.value.trim().toUpperCase();
             if (!inputKey) {
@@ -6027,7 +6331,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         // Mọi chỗ gán tài khoản admin (đăng nhập, khôi phục phiên, đăng xuất) đều đi qua đây để class is-admin luôn khớp
         get currentLoggedInUser() { return this._admin; }
-        set currentLoggedInUser(u) { this._admin = u; document.body.classList.toggle('is-admin', !!u); }
+        set currentLoggedInUser(u) { this._admin = u; document.body.classList.toggle('is-admin', !!u); this.mtApply(); }
 
         // Chuyển nhóm mục trong bảng quản trị: khối có data-adm khác nhóm đang chọn bị ẩn
         admTab(t, quiet) {
@@ -6037,6 +6341,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             document.querySelectorAll('#adminDashboardScreen [data-adm]').forEach(e => e.classList.toggle('admhide', e.dataset.adm !== t));
             document.querySelector('#adminDashboardScreen .overflow-y-auto').scrollTop = 0;
             if (t === 'images' && !this.imgs) this.imgLoad();
+            if (t === 'maint') { this.mtRender(); this.mtLoad(); }
             if (t === 'site') this.loadHeroSettings().then(() => this.renderTexts()); // nạp bản mới nhất rồi mới dựng ô, tránh ghi đè chữ đã sửa ở máy khác
         }
 
@@ -6737,6 +7042,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         async openQuestionCountSelector(modeType) {  
             soundEngine.play('click');  
+            if (this.mtBlock(...this.subjKeys(this.activeSubject))) return;
             if (!(await this.verifyActivationState())) return;
             this.pendingMode = modeType;  
             let maxCount = 40;  
@@ -6830,6 +7136,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
         }
 
         async startMode(selectedMode, limitCount = 20, isPreBuilt = false, mins = 0, again = null) {  
+            if (this.mtBlock(...this.subjKeys(this.activeSubject))) return;
             if (!(await this.verifyActivationState())) return;
             if (this.timerInterval) clearInterval(this.timerInterval);  
             soundEngine.play('click');  
@@ -6886,6 +7193,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         async startEssayMode() {  
             soundEngine.play('click');  
+            if (this.mtBlock(...this.subjKeys(this.activeSubject), 'essay')) return;
             if (!(await this.verifyActivationState())) return;
             const modelKeys = Object.keys(this.subjectData.essay);  
             if (modelKeys.length === 0) {  
@@ -7243,6 +7551,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         // Ôn câu trong sổ: 'w' = câu sai (đến hạn trước), 'b' = câu đã đánh dấu. Làm ở chế độ Luyện
         reviewNb(kind) {
+            if (this.mtBlock('study')) return;
             const qs = study.list(kind);
             if (!qs.length) return this.showToast(kind === 'w' ? 'Sổ câu sai đang trống.' : 'Bạn chưa đánh dấu câu nào.', 'info');
             document.getElementById('progressModal')?.classList.add('hidden');
@@ -7253,6 +7562,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         openReport() {
             soundEngine.play('click');
+            if (this.mtBlock('report')) return;
             document.getElementById('reportNote').value = '';
             document.getElementById('reportModal')?.classList.remove('hidden');
         }
@@ -7270,6 +7580,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         openProgress() {
             soundEngine.play('click');
+            if (this.mtBlock('study')) return;
             study.render();
             document.getElementById('progressModal')?.classList.remove('hidden');
         }
@@ -7469,6 +7780,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         async resumeQuiz() {  
             if (!this.savedData) return;  
+            if (this.mtBlock(...this.subjKeys(this.savedData.activeSubject))) return;
             soundEngine.play('click');  
             if (!(await this.verifyActivationState())) return;
             const data = this.savedData;  
