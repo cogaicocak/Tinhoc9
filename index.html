@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-t="title" data-tl="Tiêu đề tab trình duyệt">Thon Côn Mìu - Ôn tập và luyện thi 2026</title>
+    <title data-t="title" data-tl="Tiêu đề tab trình duyệt">Lil Lão - Ôn tập và luyện thi 2026</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,7 +410,7 @@
                 <div onclick="app.goHome()" class="w-10 h-10 md:w-11 md:h-11 rounded-full liquid-glass flex items-center justify-center cursor-pointer transition transform hover:scale-105 active:scale-95 group shadow-xl">
                     <span class="font-heading-italic text-xl md:text-2xl text-white">T</span>
                 </div>
-                <span class="font-heading-italic text-lg md:text-xl text-white tracking-wide" data-t="brand" data-tl="Tên thương hiệu (góc trên bên trái)">Thon Côn Mìu</span>
+                <span class="font-heading-italic text-lg md:text-xl text-white tracking-wide" data-t="brand" data-tl="Tên thương hiệu (góc trên bên trái)">Lil Lão</span>
             </div>
 
             <div class="flex items-center md:hidden">
@@ -534,7 +534,7 @@
             </h1>
 
             <p class="text-sm md:text-base text-white/90 max-w-2xl mx-auto font-light leading-relaxed" data-t="hero_sub" data-tl="Dòng mô tả dưới tiêu đề lớn">
-                Có đề giữa kì, cuối kì và thi tuyển sinh, kèm bộ đề tự soạn của Thon Côn Mìu.
+                Có đề giữa kì, cuối kì và thi tuyển sinh, kèm bộ đề tự soạn của Lil Lão.
             </p>
 
             <div class="gm-hud" style="justify-content:center">
@@ -8068,7 +8068,7 @@ const BADGES = [
     ['card', 'layer-group', 'Lật thẻ', 'Ôn 100 thẻ', () => S.c.cards >= 100],
     ['brain', 'brain', 'Trí nhớ tốt', '20 lượt rèn trí', () => S.c.brain >= 20],
     ['deck', 'pen-to-square', 'Tự biên soạn', 'Tạo một bộ thẻ', () => S.decks.length >= 1],
-    ['pet', 'cat', 'Bạn thân của Mìu', 'Cho Mìu ăn 50 lần', () => S.pet.fed >= 50]
+    ['pet', 'cat', 'Bạn thân của mìu', 'Cho mìu ăn 50 lần', () => S.pet.fed >= 50]
 ];
 function checkBadges() {
     for (const [id, , name, , ok] of BADGES) if (!S.badges[id] && ok()) {
@@ -8435,7 +8435,7 @@ async function shareCard(title, big, unit) {
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.strokeRect(48, 48, 984, 984);
     x.fillStyle = '#fff'; x.textAlign = 'center';
     const text = (s, y, font) => { x.font = font; x.fillText(String(s), 540, y, 900); };
-    text($('[data-t="brand"]')?.textContent.trim() || 'Thon Côn Mìu', 170, 'italic 64px "Instrument Serif", serif');
+    text($('[data-t="brand"]')?.textContent.trim() || 'Lil Lão', 170, 'italic 64px "Instrument Serif", serif');
     text(title, 370, '500 44px "Be Vietnam Pro", sans-serif');
     text(big, 660, 'italic 270px "Instrument Serif", serif');
     text(unit, 750, '400 40px "Be Vietnam Pro", sans-serif');
@@ -8576,18 +8576,18 @@ feat('swipe', 'play', 'hand-pointer', 'Quẹt Đúng Sai', 'Quẹt phải nếu 
     if (c.alive) done(c, { key: 'swipe', title: 'Quẹt Đúng Sai', score, unit: `trên ${items.length} thẻ`, perfect: score === items.length });
 }));
 
-feat('judge', 'play', 'gavel', 'Làm giám khảo', 'Mìu làm bài, bạn chấm và tìm chỗ sai', c => picker(c, { about: 'Mìu đã chọn sẵn đáp án. Bạn chấm Mìu đúng hay sai. Nếu sai, chỉ ra đáp án đúng để ăn thêm điểm.', get: p => p.mcq, key: 'judge' }, async items => {
+feat('judge', 'play', 'gavel', 'Làm giám khảo', 'mìu làm bài, bạn chấm và tìm chỗ sai', c => picker(c, { about: 'mìu đã chọn sẵn đáp án. Bạn chấm mìu đúng hay sai. Nếu sai, chỉ ra đáp án đúng để ăn thêm điểm.', get: p => p.mcq, key: 'judge' }, async items => {
     let score = 0;
     for (let i = 0; c.alive && i < items.length; i++) {
         const q = items[i], wrong = pick(q.options.map((_, j) => j).filter(j => j !== q.correct));
         const mine = Math.random() < .5 ? q.correct : wrong;
-        const claim = { ctx: q.question, text: `${ic('cat')} Mìu chọn: ${q.options[mine]}`, ans: mine === q.correct, q };
-        claim.text = `Mìu chọn: ${q.options[mine]}`;
-        const r = await ask(c, claim, { head: hud(`${i + 1}/${items.length}`, `${ic('star')} ${score}`, 'Mìu đúng hay sai?'), norec: true });
+        const claim = { ctx: q.question, text: `${ic('cat')} mìu chọn: ${q.options[mine]}`, ans: mine === q.correct, q };
+        claim.text = `mìu chọn: ${q.options[mine]}`;
+        const r = await ask(c, claim, { head: hud(`${i + 1}/${items.length}`, `${ic('star')} ${score}`, 'mìu đúng hay sai?'), norec: true });
         if (!r.ok) { record(q, false); continue; }
         score++;
         if (claim.ans) { record(q, true); continue; }
-        const r2 = await ask(c, q, { head: hud('Mìu sai thật. Đáp án đúng là gì?'), norec: true });
+        const r2 = await ask(c, q, { head: hud('mìu sai thật. Đáp án đúng là gì?'), norec: true });
         record(q, r2.ok); if (r2.ok) score++;
     }
     if (c.alive) done(c, { key: 'judge', title: 'Làm giám khảo', score });
@@ -9064,12 +9064,12 @@ feat('dictate', 'learn', 'ear-listen', 'Nghe chép chính tả', 'Nghe rồi gõ
     if (c.alive) done(c, { key: 'dictate', title: 'Nghe chép chính tả', score, unit: `trên ${items.length} câu` });
 }));
 
-feat('feynman', 'learn', 'chalkboard-user', 'Giảng lại cho Mìu', 'Giải thích bằng lời của bạn rồi tự đối chiếu', c => picker(c, { about: 'Mìu chưa hiểu bài. Giảng lại bằng lời của bạn, so với đáp án mẫu rồi tự chấm. Giảng được nghĩa là hiểu thật.', get: p => p.cards, counts: [3, 5, 10], key: 'feynman' }, async items => {
+feat('feynman', 'learn', 'chalkboard-user', 'Giảng lại cho mìu', 'Giải thích bằng lời của bạn rồi tự đối chiếu', c => picker(c, { about: 'mìu chưa hiểu bài. Giảng lại bằng lời của bạn, so với đáp án mẫu rồi tự chấm. Giảng được nghĩa là hiểu thật.', get: p => p.cards, counts: [3, 5, 10], key: 'feynman' }, async items => {
     let score = 0;
     for (let i = 0; c.alive && i < items.length; i++) {
         const it = items[i];
         const level = await new Promise(res => {
-            wordCard(c, it, { head: hud(`${ic('cat')} Mìu hỏi`, `${i + 1}/${items.length}`), html: `<textarea class="kx-in" rows="4" placeholder="Giảng cho Mìu nghe..."></textarea><div class="kx-row">${SR ? B('mic', ic('microphone') + ' Nói thay vì gõ') : ''}${B('show', ic('eye') + ' Xem đáp án mẫu', { p: 1 })}</div>` });
+            wordCard(c, it, { head: hud(`${ic('cat')} mìu hỏi`, `${i + 1}/${items.length}`), html: `<textarea class="kx-in" rows="4" placeholder="Giảng cho mìu nghe..."></textarea><div class="kx-row">${SR ? B('mic', ic('microphone') + ' Nói thay vì gõ') : ''}${B('show', ic('eye') + ' Xem đáp án mẫu', { p: 1 })}</div>` });
             cardImg(it);
             const area = $('textarea', body);
             let rec;
@@ -9093,7 +9093,7 @@ feat('feynman', 'learn', 'chalkboard-user', 'Giảng lại cho Mìu', 'Giải th
         study.card(it.q, level === 2); bump('cards');
         if (level === 2) { score++; gm.addXp(8); }
     }
-    if (c.alive) done(c, { key: 'feynman', title: 'Giảng lại cho Mìu', score, unit: `ý hiểu rõ trên ${items.length}` });
+    if (c.alive) done(c, { key: 'feynman', title: 'Giảng lại cho mìu', score, unit: `ý hiểu rõ trên ${items.length}` });
 }));
 
 feat('decks', 'learn', 'pen-to-square', 'Bộ thẻ của tôi', 'Tự soạn thẻ, dán từ Quizlet hay Excel đều được', c => {
@@ -10003,13 +10003,13 @@ feat('pairs', 'brain', 'puzzle-piece', 'Lật hình tìm cặp', 'Nhớ vị tr�
     run();
 });
 
-// ----- Của tôi: hồ sơ, nhiệm vụ, mèo Mìu -----
+// ----- Của tôi: hồ sơ, nhiệm vụ, mìu -----
 feat('profile', 'me', 'id-badge', 'Hồ sơ và huy hiệu', 'Cấp độ, chuỗi ngày, bộ huy hiệu', c => {
     checkBadges(); save();
     const xp = gm.s.xp || 0, L = gm.lvl(), lo = 50 * (L - 1) ** 2, hi = 50 * L * L;
     const got = BADGES.filter(b => S.badges[b[0]]).length;
     c.html(`<div class="kx-col kx-wide"><div class="kx-panel liquid-glass kx-center"><p class="kx-cap">Cấp độ</p><p class="kx-big">${roman(L)}</p><div class="kx-bar" style="width:100%"><i style="width:${(xp - lo) / (hi - lo) * 100}%"></i></div><p class="kx-sub">${xp} điểm kinh nghiệm · còn ${hi - xp} nữa lên cấp</p>
-        <div class="kx-row">${[['fire-flame-simple', gm.streak(), 'ngày liền'], ['check', S.c.correct || 0, 'câu đúng'], ['gamepad', S.c.games || 0, 'ván chơi'], ['fish', S.fish, 'cá cho Mìu']].map(([i, v, l]) => `<span class="kx-chip">${ic(i)} ${v} ${l}</span>`).join('')}</div>${B('share', ic('share-nodes') + ' Khoe hồ sơ')}</div>
+        <div class="kx-row">${[['fire-flame-simple', gm.streak(), 'ngày liền'], ['check', S.c.correct || 0, 'câu đúng'], ['gamepad', S.c.games || 0, 'ván chơi'], ['fish', S.fish, 'cá cho mìu']].map(([i, v, l]) => `<span class="kx-chip">${ic(i)} ${v} ${l}</span>`).join('')}</div>${B('share', ic('share-nodes') + ' Khoe hồ sơ')}</div>
         <h3 class="kx-h">Huy hiệu ${got}/${BADGES.length}</h3><div class="kx-grid">${BADGES.map(([id, i, n, d]) => `<div class="kx-li"${S.badges[id] ? '' : ' style="opacity:.4"'}><div class="kx-cico">${ic(S.badges[id] ? i : 'lock')}</div><span><b>${n}</b><br><small class="kx-sub">${d}</small></span></div>`).join('')}</div></div>`);
     c.acts.share = () => shareCard('Cấp ' + roman(L), S.c.correct || 0, 'câu trả lời đúng');
 });
@@ -10034,7 +10034,7 @@ feat('quests', 'me', 'gift', 'Nhiệm vụ và phần thưởng', 'Ba việc m�
 const GIFTS = [[5, 'vòng cổ chuông'], [15, 'nơ'], [30, 'kính'], [50, 'vương miện']];
 function miuSVG(mood, fed) {
     const eyes = mood === 'sleep' ? '<path d="M70 93q8 7 16 0M114 93q8 7 16 0"/>' : mood === 'happy' ? '<path d="M70 96q8-11 16 0M114 96q8-11 16 0"/>' : '<circle cx="78" cy="93" r="6" fill="#fff"/><circle cx="122" cy="93" r="6" fill="#fff"/>';
-    return `<svg viewBox="0 0 200 200" style="width:13rem;height:13rem" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mèo Mìu">
+    return `<svg viewBox="0 0 200 200" style="width:13rem;height:13rem" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="mìu">
         <path d="M62 148q-14 32 6 42h64q20-10 6-42"/><path d="M138 188q36 2 32-28q-2-14-14-10"/>
         <path d="M52 80L46 32l34 22q20-7 40 0l34-22-6 48q10 16 8 34-4 36-56 38-52-2-56-38-2-18 8-34z" fill="#0c0c0c"/>
         ${eyes}<path d="M96 104h8l-4 5z" fill="#fff"/><path d="${mood === 'hungry' ? 'M90 122q10-9 20 0' : 'M88 114q6 8 12 0q6 8 12 0'}"/>
@@ -10044,17 +10044,17 @@ function miuSVG(mood, fed) {
         ${fed >= 30 ? '<circle cx="78" cy="93" r="15"/><circle cx="122" cy="93" r="15"/><path d="M93 93h14"/>' : ''}
         ${fed >= 50 ? '<path d="M78 40l3-24 11 14 8-22 8 22 11-14 3 24q-22-6-44 0z" fill="#fff"/>' : ''}</svg>`;
 }
-feat('pet', 'me', 'cat', 'Nuôi mèo Mìu', 'Học để kiếm cá, cho Mìu ăn, mở đồ mới', c => {
+feat('pet', 'me', 'cat', 'Nuôi mìu', 'Học để kiếm cá, cho mìu ăn, mở đồ mới', c => {
     const paint = say => {
         const h = new Date().getHours(), mood = h >= 23 || h < 5 ? 'sleep' : Date.now() - S.pet.last > 86400000 ? 'hungry' : 'happy';
         const next = GIFTS.find(([n]) => S.pet.fed < n);
-        c.html(`<div class="kx-col"><div class="kx-panel liquid-glass kx-center"><button type="button" class="kx-pet" data-a="poke" aria-label="Vuốt ve Mìu">${miuSVG(mood, S.pet.fed)}</button><p class="kx-serif" aria-live="polite">${say || { sleep: 'Mìu đang ngủ khò khò...', hungry: 'Mìu đói rồi, cho miếng cá đi!', happy: 'Mìu no và vui lắm.' }[mood]}</p><p class="kx-sub">Bạn có ${S.fish} cá · đã cho ăn ${S.pet.fed} lần${next ? ` · còn ${next[0] - S.pet.fed} lần nữa mở ${next[1]}` : ''}</p>${B('feed', ic('fish') + ' Cho ăn (3 cá)', { p: 1 })}<p class="kx-sub">Mỗi câu trả lời đúng được 1 cá, mỗi phiên tập trung được 5 cá.</p></div></div>`);
+        c.html(`<div class="kx-col"><div class="kx-panel liquid-glass kx-center"><button type="button" class="kx-pet" data-a="poke" aria-label="Vuốt ve mìu">${miuSVG(mood, S.pet.fed)}</button><p class="kx-serif" aria-live="polite">${say || { sleep: 'mìu đang ngủ khò khò...', hungry: 'mìu đói rồi, cho miếng cá đi!', happy: 'mìu no và vui lắm.' }[mood]}</p><p class="kx-sub">Bạn có ${S.fish} cá · đã cho ăn ${S.pet.fed} lần${next ? ` · còn ${next[0] - S.pet.fed} lần nữa mở ${next[1]}` : ''}</p>${B('feed', ic('fish') + ' Cho ăn (3 cá)', { p: 1 })}<p class="kx-sub">Mỗi câu trả lời đúng được 1 cá, mỗi phiên tập trung được 5 cá.</p></div></div>`);
     };
     c.acts.feed = () => {
         if (S.fish < 3) return toast('Hết cá rồi. Trả lời đúng vài câu để kiếm thêm nhé.');
         S.fish -= 3; S.pet.fed++; S.pet.last = Date.now(); checkBadges(); save(); sfx('right'); paint('Nhoàm nhoàm... ngon quá!');
     };
-    c.acts.poke = () => { sfx('click'); paint(pick(['Meo~', 'Gừ gừ...', 'Học tiếp đi, Mìu cổ vũ!', 'Meo meo! Nay học được gì rồi?', 'Mìu tin bạn làm được.'])); };
+    c.acts.poke = () => { sfx('click'); paint(pick(['Meo~', 'Gừ gừ...', 'Học tiếp đi, mìu cổ vũ!', 'Meo meo! Nay học được gì rồi?', 'mìu tin bạn làm được.'])); };
     paint();
 });
 
