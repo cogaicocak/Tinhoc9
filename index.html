@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-t="title" data-tl="Tiêu đề tab trình duyệt">Lil Lão - Ôn tập và luyện thi 2026</title>
+    <title data-t="title" data-tl="Tiêu đề tab trình duyệt">Thon Côn Mìu - Ôn tập và luyện thi 2026</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,14 +140,18 @@
         .gm-seg.on { background: #fff !important; color: #000 !important; border-color: #fff !important; }
         @media (max-width: 639px) { .gm-hud .gm-streak { display: none; } }
         @media (prefers-reduced-motion: reduce) { .gm-pop, .gm-fb { animation: none; } }
-        /* kính lúp ô tìm: phóng to và nghiêng khi bấm vào ô, lắc nhẹ mỗi lần gõ, xoay một vòng khi bấm Enter */
+        /* kính lúp ô tìm nằm trong form nên nhấc, phóng, nhấn cùng cả thanh (ô không tự nhúc nhích nữa); riêng kính nghiêng nhẹ khi bấm vào ô, lắc mỗi lần gõ, xoay một vòng khi Enter */
+        .sx { transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+        .sx:hover { transform: translateY(-2px) scale(1.03); }
+        .sx:active { transform: translateY(1px) scale(.96); }
+        .sx input.morph-btn:hover, .sx input.morph-btn:active { transform: none; }
         .sx i { transition: transform .35s cubic-bezier(.34,1.56,.64,1), color .2s; transform-origin: 50% 50%; }
-        .sx:focus-within i { transform: translateX(3px) scale(1.3) rotate(-14deg); color: #fff; }
+        .sx:focus-within i { transform: translateX(2px) rotate(-14deg) scale(1.12); color: #fff; }
         .sx.tick i { animation: sxTick .28s ease; }
         .sx.go i { animation: sxGo .5s ease; }
-        @keyframes sxTick { 50% { transform: translateX(3px) scale(1.45) rotate(8deg); } }
-        @keyframes sxGo { to { transform: translateX(3px) scale(1.3) rotate(346deg); } }
-        @media (prefers-reduced-motion: reduce) { .sx i, .sx.tick i, .sx.go i { transition: none; animation: none; } }
+        @keyframes sxTick { 50% { transform: translateX(2px) rotate(8deg) scale(1.22); } }
+        @keyframes sxGo { to { transform: translateX(2px) rotate(346deg) scale(1.12); } }
+        @media (prefers-reduced-motion: reduce) { .sx, .sx i, .sx.tick i, .sx.go i { transition: none; animation: none; } }
         /* Hiệu năng. Kính nằm trong kính khác chỉ làm mờ thêm phần nền đã mờ, bỏ blur của kính con thì nhìn gần như y hệt mà nhẹ hơn rất nhiều. Thead dính giữ blur vì hàng cuộn bên dưới nó. */
         :is(.liquid-glass, .liquid-glass-strong, .backdrop-blur-md, .gm-pill) :is(.liquid-glass, .liquid-glass-strong, .backdrop-blur-md, .gm-pill):not(.sticky) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
         /* Một chấm nhấp nháy dưới lớp kính làm cả lớp kính bị tính lại 60 lần mỗi giây. Dừng khi có cửa sổ phủ hoặc đang làm bài (html.mo) và khi máy chậm (html.p1). */
@@ -410,7 +414,7 @@
                 <div onclick="app.goHome()" class="w-10 h-10 md:w-11 md:h-11 rounded-full liquid-glass flex items-center justify-center cursor-pointer transition transform hover:scale-105 active:scale-95 group shadow-xl">
                     <span class="font-heading-italic text-xl md:text-2xl text-white">T</span>
                 </div>
-                <span class="font-heading-italic text-lg md:text-xl text-white tracking-wide" data-t="brand" data-tl="Tên thương hiệu (góc trên bên trái)">Lil Lão</span>
+                <span class="font-heading-italic text-lg md:text-xl text-white tracking-wide" data-t="brand" data-tl="Tên thương hiệu (góc trên bên trái)">Thon Côn Mìu</span>
             </div>
 
             <div class="flex items-center md:hidden">
@@ -534,7 +538,7 @@
             </h1>
 
             <p class="text-sm md:text-base text-white/90 max-w-2xl mx-auto font-light leading-relaxed" data-t="hero_sub" data-tl="Dòng mô tả dưới tiêu đề lớn">
-                Có đề giữa kì, cuối kì và thi tuyển sinh, kèm bộ đề tự soạn của Lil Lão.
+                Có đề giữa kì, cuối kì và thi tuyển sinh, kèm bộ đề tự soạn của Thon Côn Mìu.
             </p>
 
             <div class="gm-hud" style="justify-content:center">
@@ -2155,7 +2159,15 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                         <i class="fa-solid fa-screwdriver-wrench text-white text-sm"></i>
                         <span>Bảo Trì</span>
                     </h4>
-                    <p class="text-xs text-white/70 font-light">Bật mục nào thì học sinh không dùng được mục đó cho tới khi bạn mở lại. Tài khoản quản trị vẫn vào bình thường. Máy đang mở web sẽ cập nhật sau tối đa 30 giây. Lời nhắn ở màn hình bảo trì toàn web sửa được ở tab Trang chủ, mục Chữ Trên Trang.</p>
+                    <p class="text-xs text-white/70 font-light">Bật mục nào thì học sinh không dùng được mục đó cho tới khi bạn mở lại. Tài khoản quản trị vẫn vào bình thường. Máy đang mở web nhận thay đổi gần như ngay lập tức, ai đang làm bài được tự lưu tiến độ. Lời nhắn ở màn hình bảo trì toàn web sửa được ở tab Trang chủ, mục Chữ Trên Trang.</p>
+                    <div id="rlAdm" class="hidden p-3 rounded-xl liquid-glass-strong space-y-2.5 text-xs">
+                        <p class="font-bold text-white"><i class="fa-solid fa-clock-rotate-left mr-2"></i><span id="rlNowTxt"></span></p>
+                        <p id="rlSub" class="text-white/70 font-light leading-relaxed"></p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="rlEdit" data-rl="edit" class="adm-btn liquid-glass morph-btn"></button>
+                            <button type="button" id="rlOff" data-rl="off" class="adm-btn liquid-glass morph-btn">Bỏ hẹn giờ</button>
+                        </div>
+                    </div>
                     <div id="mtList" class="space-y-4"></div>
                 </div>
 
@@ -2185,6 +2197,25 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
 </div>
 
 <!-- CONFIRMATION MODAL -->
+<div id="rlModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-md hidden animate-fadeIn p-4" role="dialog" aria-modal="true" aria-labelledby="rlTitle">
+    <div class="liquid-glass modal-morph-enter rounded-[2rem] p-6 max-w-md w-full mx-4 space-y-4 text-center shadow-2xl">
+        <div class="w-14 h-14 rounded-full liquid-glass-strong flex items-center justify-center text-white text-xl mx-auto"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <div class="space-y-1">
+            <h3 id="rlTitle" class="font-heading-italic text-3xl text-white"></h3>
+            <p id="rlDesc" class="text-xs text-white/80 font-light"></p>
+        </div>
+        <div class="space-y-2.5 text-xs text-left">
+            <p class="font-bold text-white"><i class="fa-solid fa-clock-rotate-left mr-2"></i>Bảo trì kéo dài bao lâu?</p>
+            <div class="flex flex-wrap gap-2"><button type="button" data-rl="p" data-v="0" class="rl-chip adm-btn liquid-glass morph-btn">Đến khi tôi mở lại</button><button type="button" data-rl="p" data-v="60" class="rl-chip adm-btn liquid-glass morph-btn">1 phút</button><button type="button" data-rl="p" data-v="120" class="rl-chip adm-btn liquid-glass morph-btn">2 phút</button><button type="button" data-rl="p" data-v="300" class="rl-chip adm-btn liquid-glass morph-btn">5 phút</button><button type="button" data-rl="p" data-v="900" class="rl-chip adm-btn liquid-glass morph-btn">15 phút</button><button type="button" data-rl="p" data-v="3600" class="rl-chip adm-btn liquid-glass morph-btn">1 giờ</button><button type="button" data-rl="p" data-v="86400" class="rl-chip adm-btn liquid-glass morph-btn">1 ngày</button></div>
+            <input type="datetime-local" id="rlWhen" aria-label="Hoặc chọn ngày giờ kết thúc cụ thể" class="adm-in liquid-glass w-full" style="color-scheme:dark">
+            <p id="rlHint" class="text-white/70 font-light leading-relaxed"></p>
+        </div>
+        <div class="flex space-x-3 pt-2">
+            <button type="button" data-rl="close" class="flex-1 py-3 rounded-full liquid-glass text-xs font-semibold morph-btn">Hủy bỏ</button>
+            <button type="button" id="rlGo" data-rl="go" class="flex-1 py-3 rounded-full bg-white text-black font-semibold text-xs hover:bg-white/90 morph-btn"></button>
+        </div>
+    </div>
+</div>
 <div id="confirmModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-md hidden animate-fadeIn p-4">
     <div class="liquid-glass modal-morph-enter rounded-[2rem] p-6 max-w-md w-full mx-4 space-y-5 text-center shadow-2xl">
         <div class="w-14 h-14 rounded-full liquid-glass-strong flex items-center justify-center text-white text-xl mx-auto">
@@ -2217,7 +2248,9 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
     <div class="liquid-glass modal-morph-enter rounded-[2rem] p-8 max-w-md w-full text-center space-y-4 shadow-2xl">
         <div class="w-14 h-14 rounded-full liquid-glass-strong flex items-center justify-center text-white text-2xl mx-auto"><i class="fa-solid fa-screwdriver-wrench"></i></div>
         <h2 id="mtTitle" class="font-heading-italic text-3xl text-white" data-t="mt_title" data-tl="Tiêu đề màn hình bảo trì">Web đang bảo trì</h2>
-        <p class="text-xs text-white/80 font-light leading-relaxed" data-t="mt_desc" data-tl="Lời nhắn khi bảo trì">Mình đang sửa lỗi và nâng cấp. Bạn quay lại sau ít phút nhé.</p>
+        <p class="hidden" data-t="mt_desc" data-tl="Lời nhắn khi bảo trì ({time} = thời gian còn lại)">Mình đang sửa lỗi và nâng cấp. Bạn hãy quay lại đây sau {time} nhé.</p>
+        <p id="mtDesc" class="text-xs text-white/80 font-light leading-relaxed">Mình đang sửa lỗi và nâng cấp. Bạn hãy quay lại đây sau ít phút nhé.</p>
+        <p id="mtSaved" class="hidden text-xs text-white font-semibold leading-relaxed"><i class="fa-solid fa-floppy-disk mr-1"></i>Bài đang làm của bạn đã được lưu tự động. Khi web mở lại, bạn làm tiếp đúng chỗ đang dở.</p>
         <button onclick="app.mtLoad().then(() => app.mtOn('all') && app.showToast('Web vẫn đang bảo trì.', 'info'))" class="w-full py-3 rounded-full liquid-glass-strong text-white font-semibold text-xs hover:bg-white hover:text-black morph-btn">Thử lại</button>
         <button onclick="app.openAdminLoginModal()" class="text-xs text-white/60 hover:text-white morph-btn">Quản trị viên đăng nhập</button>
     </div>
@@ -2420,14 +2453,16 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
         adminToken = token;
         try { token ? sessionStorage.setItem('app_admin_token', token) : sessionStorage.removeItem('app_admin_token'); } catch (e) { /* bỏ qua */ }
     }
+    let srvSkew = 0, skewSeen = false; // chỉ giữ số lớn nhất: phản hồi cũ chỉ làm số nhỏ đi
+    const timedFetch = (u, o) => fetch(u, o).then(r => { const d = Date.parse(r.headers.get('date')) - Date.now(); if (d === d) { srvSkew = skewSeen ? Math.max(srvSkew, d) : d; skewSeen = true; } return r; });
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
         global: {
             fetch: (url, options = {}) => {
                 // Kho tệp (Storage) không cần token: quyền tải lên / xóa đi qua pdf_ticket
-                if (!adminToken || String(url).includes('/storage/v1/')) return fetch(url, options);
+                if (!adminToken || String(url).includes('/storage/v1/')) return timedFetch(url, options);
                 const headers = new Headers(options.headers);
                 headers.set('x-admin-token', adminToken);
-                return fetch(url, { ...options, headers });
+                return timedFetch(url, { ...options, headers });
             }
         }
     });
@@ -4324,6 +4359,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
         applyTexts() {
             let o; try { o = JSON.parse(this.cfg?.texts); } catch (e) {}
             document.querySelectorAll('[data-t]').forEach(el => { const d = textDef(el); el.textContent = o?.[el.dataset.t] || d; });
+            window.KXMT?.desc();
         }
 
         renderTexts() {
@@ -5890,7 +5926,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         // ===== Bảo trì: mỗi công tắc là một dòng app_settings 'mt:<khóa>' = '1'. Tài khoản quản trị không bị chặn. =====
         // shortcut: chỉ chặn ở giao diện, đủ để học sinh không dùng lúc đang sửa; muốn chặn cả người cố ý thì thêm policy trên Supabase
-        mtOn(k) { return this.cfg?.['mt:' + k] === '1'; }
+        mtOn(k) { return this.cfg?.['mt:' + k] === '1' && !(k === 'all' && window.KXMT?.over(this)); } // toàn web quá giờ hẹn kết thúc thì coi như đã mở lại
         mtHit(...keys) { return !this.currentLoggedInUser && keys.some(k => this.mtOn(k)); }
         mtBlock(...keys) {
             const hit = this.mtHit('all', ...keys);
@@ -5921,7 +5957,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
                 b.setAttribute('aria-pressed', on);
                 b.innerHTML = `<i class="fa-solid fa-screwdriver-wrench"></i> ${on ? 'Đang bảo trì' : 'Bảo trì'}`;
             });
-            const n = Object.keys(this.cfg || {}).filter(k => k.startsWith('mt:') && this.cfg[k] === '1').length;
+            const n = Object.keys(this.cfg || {}).filter(k => k.startsWith('mt:') && this.mtOn(k.slice(3))).length;
             const badge = $('mtBadge'); // nhắc admin còn mục chưa mở lại
             if (badge) {
                 badge.classList.toggle('hidden', !this.currentLoggedInUser || !n);
@@ -5933,7 +5969,20 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             }
             if (this.mtHit('all', 'pdf')) $('pdfModal')?.classList.add('hidden');
             window.KX?.guard();
+            window.KXMT?.sync(this);
             this.mtLock(this.mtHit('all'));
+            this.mtEject();
+        }
+
+        // Bảo trì riêng một môn: ai đang làm bài môn đó được lưu tiến độ (đồng hồ đứng) rồi về trang chủ kèm thông báo
+        mtEject() {
+            const taking = !document.getElementById('viewQuiz')?.classList.contains('hidden') && !this.isSubmitted && this.questions?.length;
+            if (!taking || this.mtLocked || !this.mtHit(...this.subjKeys(this.activeSubject))) return;
+            clearInterval(this.timerInterval);
+            this.saveLocalStorage(Date.now());
+            document.getElementById('viewQuiz').classList.add('hidden');
+            this.goHome();
+            this.showToast('Môn này vừa được bảo trì. Tiến độ đã lưu, bấm Tiếp tục khi mở lại.', 'info');
         }
 
         // Khóa / mở toàn web. Đang làm bài thì dừng đồng hồ, mở lại thì bù đúng thời gian đã khóa.
@@ -5944,8 +5993,9 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             document.getElementById('mtScreen')?.classList.toggle('hidden', !lock);
             for (const el of document.body.children) if (!['mtScreen', 'adminModal', 'toast'].includes(el.id)) el.inert = lock;
             const taking = !document.getElementById('viewQuiz')?.classList.contains('hidden') && !this.isSubmitted;
-            if (lock) { this.mtSince = Date.now(); if (taking) clearInterval(this.timerInterval); }
-            else if (taking && this.deadlineTime) { this.deadlineTime += Date.now() - this.mtSince; this.startTimer(); }
+            document.getElementById('mtSaved')?.classList.toggle('hidden', !(lock && taking));
+            if (lock) { this.mtSince = Date.now(); if (taking) { clearInterval(this.timerInterval); this.saveLocalStorage(); } }
+            else if (taking && this.deadlineTime) { this.deadlineTime += Date.now() - this.mtSince; this.startTimer(); this.saveLocalStorage(); }
         }
 
         async mtToggle(key) {
@@ -5953,13 +6003,16 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             if (!this.currentLoggedInUser) return;
             const on = !this.mtOn(key), value = on ? '1' : '0';
             const run = async () => {
-                const { error } = await supabaseClient.from('app_settings').upsert({ key: 'mt:' + key, value });
+                const clear = key === 'all' && !on; // mở lại toàn web thì bỏ luôn giờ hẹn
+                const { error } = await supabaseClient.from('app_settings').upsert(clear ? [{ key: 'mt:all', value }, { key: 'mt:reload', value: '' }] : { key: 'mt:' + key, value });
                 if (!this.ok(error)) return;
                 (this.cfg ||= {})['mt:' + key] = value;
+                if (clear) this.cfg['mt:reload'] = '';
                 this.mtApply();
+                window.KXMT?.ping();
                 this.showToast(on ? 'Đã bật bảo trì.' : 'Đã mở lại.');
             };
-            if (on && key === 'all') this.showCustomConfirm('Bảo trì toàn bộ web', 'Mọi học sinh sẽ thấy màn hình bảo trì cho tới khi bạn mở lại. Tài khoản quản trị vẫn vào bình thường.', run);
+            if (on && key === 'all') window.KXMT.ask(); // hộp chọn giờ kết thúc, bấm xác nhận mới bật
             else await run();
         }
 
@@ -7758,13 +7811,13 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             this.renderQuestion();  
         }  
 
-        saveLocalStorage() {  
+        saveLocalStorage(at = this.mtLocked ? this.mtSince : 0) { // at: lúc đồng hồ đứng (bảo trì), lưu đúng thời gian còn lại  
             if (this.questions.length === 0 || this.isSubmitted) return;  
             const saveData = {  
                 mode: this.mode, activeSubject: this.activeSubject, subjectData: this.subjectData,  
                 questions: this.questions, currentIndex: this.currentIndex,  
                 userAnswers: this.userAnswers, bookmarked: [...this.bookmarked],  
-                timerSeconds: this.timerSeconds, deadlineTime: this.deadlineTime, practice: this.practice  
+                timerSeconds: this.timerSeconds, deadlineTime: this.deadlineTime, practice: this.practice, left: at ? Math.max(0, this.deadlineTime - at) : null  
             };
             try { localStorage.setItem('quiz_saved_progress', JSON.stringify(saveData)); } catch (e) {} // bộ nhớ đầy: vẫn giữ bản trong RAM  
             this.savedData = saveData;
@@ -7798,13 +7851,14 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             
             this.questions = (data.questions || []).map(q => this.prepareQuestionData(q, true)).filter(Boolean); 
             
-            const remaining = Math.ceil((data.deadlineTime - Date.now()) / 1000);
+            const frozen = data.left != null; // lưu lúc bảo trì: thời gian bảo trì không tính vào giờ làm bài
+            const remaining = Math.ceil((frozen ? data.left : data.deadlineTime - Date.now()) / 1000);
             if (remaining <= 0) {
                 this.timerSeconds = this.questions.length * 45;
                 this.deadlineTime = Date.now() + this.timerSeconds * 1000;
             } else {
                 this.timerSeconds = remaining;
-                this.deadlineTime = data.deadlineTime;
+                this.deadlineTime = frozen ? Date.now() + data.left : data.deadlineTime;
             }
 
             document.getElementById('viewHome')?.classList.add('hidden');  
@@ -8015,6 +8069,17 @@ html.p2 #kx,html.p2 #kx *,html.p2 .kx-mini *{animation:none!important;transition
 .kx-opt.ok{animation:kx-ok .45s cubic-bezier(.34,1.56,.64,1)}
 .kx-opt.no{animation:kx-shake .35s}
 
+/* hẹn giờ cập nhật: thanh đếm ngược cho mọi máy, nằm trên cả Khám phá */
+.kx-rl{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:57;display:flex;align-items:center;gap:.55rem;max-width:min(92vw,30rem);padding:.5rem .95rem;border-radius:999px;font-size:.75rem;font-weight:600;line-height:1.25;color:#fff;background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.3);box-shadow:0 8px 30px rgba(0,0,0,.5);animation:kx-in .35s cubic-bezier(.34,1.56,.64,1) backwards}
+.kx-rl.hidden{display:none}
+.kx-rl.hot{background:#fff;color:#000;border-color:#fff}
+.kx-rl i{font-size:.7rem;flex:none}
+.kx-rl button{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;color:inherit;opacity:.7}
+.kx-rl button:hover{opacity:1;background:rgba(255,255,255,.15)}
+.rl-chip.on{background:#fff!important;color:#000!important}
+html.p2 .kx-rl{animation:none}
+#rlModal>div{max-height:92vh;overflow-y:auto}
+
 </style>
 <script>
 (() => {
@@ -8068,7 +8133,7 @@ const BADGES = [
     ['card', 'layer-group', 'Lật thẻ', 'Ôn 100 thẻ', () => S.c.cards >= 100],
     ['brain', 'brain', 'Trí nhớ tốt', '20 lượt rèn trí', () => S.c.brain >= 20],
     ['deck', 'pen-to-square', 'Tự biên soạn', 'Tạo một bộ thẻ', () => S.decks.length >= 1],
-    ['pet', 'cat', 'Bạn thân của mìu', 'Cho mìu ăn 50 lần', () => S.pet.fed >= 50]
+    ['pet', 'cat', 'Bạn thân của Mìu', 'Cho Mìu ăn 50 lần', () => S.pet.fed >= 50]
 ];
 function checkBadges() {
     for (const [id, , name, , ok] of BADGES) if (!S.badges[id] && ok()) {
@@ -8435,7 +8500,7 @@ async function shareCard(title, big, unit) {
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.strokeRect(48, 48, 984, 984);
     x.fillStyle = '#fff'; x.textAlign = 'center';
     const text = (s, y, font) => { x.font = font; x.fillText(String(s), 540, y, 900); };
-    text($('[data-t="brand"]')?.textContent.trim() || 'Lil Lão', 170, 'italic 64px "Instrument Serif", serif');
+    text($('[data-t="brand"]')?.textContent.trim() || 'Thon Côn Mìu', 170, 'italic 64px "Instrument Serif", serif');
     text(title, 370, '500 44px "Be Vietnam Pro", sans-serif');
     text(big, 660, 'italic 270px "Instrument Serif", serif');
     text(unit, 750, '400 40px "Be Vietnam Pro", sans-serif');
@@ -8576,18 +8641,18 @@ feat('swipe', 'play', 'hand-pointer', 'Quẹt Đúng Sai', 'Quẹt phải nếu 
     if (c.alive) done(c, { key: 'swipe', title: 'Quẹt Đúng Sai', score, unit: `trên ${items.length} thẻ`, perfect: score === items.length });
 }));
 
-feat('judge', 'play', 'gavel', 'Làm giám khảo', 'mìu làm bài, bạn chấm và tìm chỗ sai', c => picker(c, { about: 'mìu đã chọn sẵn đáp án. Bạn chấm mìu đúng hay sai. Nếu sai, chỉ ra đáp án đúng để ăn thêm điểm.', get: p => p.mcq, key: 'judge' }, async items => {
+feat('judge', 'play', 'gavel', 'Làm giám khảo', 'Mìu làm bài, bạn chấm và tìm chỗ sai', c => picker(c, { about: 'Mìu đã chọn sẵn đáp án. Bạn chấm Mìu đúng hay sai. Nếu sai, chỉ ra đáp án đúng để ăn thêm điểm.', get: p => p.mcq, key: 'judge' }, async items => {
     let score = 0;
     for (let i = 0; c.alive && i < items.length; i++) {
         const q = items[i], wrong = pick(q.options.map((_, j) => j).filter(j => j !== q.correct));
         const mine = Math.random() < .5 ? q.correct : wrong;
-        const claim = { ctx: q.question, text: `${ic('cat')} mìu chọn: ${q.options[mine]}`, ans: mine === q.correct, q };
-        claim.text = `mìu chọn: ${q.options[mine]}`;
-        const r = await ask(c, claim, { head: hud(`${i + 1}/${items.length}`, `${ic('star')} ${score}`, 'mìu đúng hay sai?'), norec: true });
+        const claim = { ctx: q.question, text: `${ic('cat')} Mìu chọn: ${q.options[mine]}`, ans: mine === q.correct, q };
+        claim.text = `Mìu chọn: ${q.options[mine]}`;
+        const r = await ask(c, claim, { head: hud(`${i + 1}/${items.length}`, `${ic('star')} ${score}`, 'Mìu đúng hay sai?'), norec: true });
         if (!r.ok) { record(q, false); continue; }
         score++;
         if (claim.ans) { record(q, true); continue; }
-        const r2 = await ask(c, q, { head: hud('mìu sai thật. Đáp án đúng là gì?'), norec: true });
+        const r2 = await ask(c, q, { head: hud('Mìu sai thật. Đáp án đúng là gì?'), norec: true });
         record(q, r2.ok); if (r2.ok) score++;
     }
     if (c.alive) done(c, { key: 'judge', title: 'Làm giám khảo', score });
@@ -9064,12 +9129,12 @@ feat('dictate', 'learn', 'ear-listen', 'Nghe chép chính tả', 'Nghe rồi gõ
     if (c.alive) done(c, { key: 'dictate', title: 'Nghe chép chính tả', score, unit: `trên ${items.length} câu` });
 }));
 
-feat('feynman', 'learn', 'chalkboard-user', 'Giảng lại cho mìu', 'Giải thích bằng lời của bạn rồi tự đối chiếu', c => picker(c, { about: 'mìu chưa hiểu bài. Giảng lại bằng lời của bạn, so với đáp án mẫu rồi tự chấm. Giảng được nghĩa là hiểu thật.', get: p => p.cards, counts: [3, 5, 10], key: 'feynman' }, async items => {
+feat('feynman', 'learn', 'chalkboard-user', 'Giảng lại cho Mìu', 'Giải thích bằng lời của bạn rồi tự đối chiếu', c => picker(c, { about: 'Mìu chưa hiểu bài. Giảng lại bằng lời của bạn, so với đáp án mẫu rồi tự chấm. Giảng được nghĩa là hiểu thật.', get: p => p.cards, counts: [3, 5, 10], key: 'feynman' }, async items => {
     let score = 0;
     for (let i = 0; c.alive && i < items.length; i++) {
         const it = items[i];
         const level = await new Promise(res => {
-            wordCard(c, it, { head: hud(`${ic('cat')} mìu hỏi`, `${i + 1}/${items.length}`), html: `<textarea class="kx-in" rows="4" placeholder="Giảng cho mìu nghe..."></textarea><div class="kx-row">${SR ? B('mic', ic('microphone') + ' Nói thay vì gõ') : ''}${B('show', ic('eye') + ' Xem đáp án mẫu', { p: 1 })}</div>` });
+            wordCard(c, it, { head: hud(`${ic('cat')} Mìu hỏi`, `${i + 1}/${items.length}`), html: `<textarea class="kx-in" rows="4" placeholder="Giảng cho Mìu nghe..."></textarea><div class="kx-row">${SR ? B('mic', ic('microphone') + ' Nói thay vì gõ') : ''}${B('show', ic('eye') + ' Xem đáp án mẫu', { p: 1 })}</div>` });
             cardImg(it);
             const area = $('textarea', body);
             let rec;
@@ -9093,7 +9158,7 @@ feat('feynman', 'learn', 'chalkboard-user', 'Giảng lại cho mìu', 'Giải th
         study.card(it.q, level === 2); bump('cards');
         if (level === 2) { score++; gm.addXp(8); }
     }
-    if (c.alive) done(c, { key: 'feynman', title: 'Giảng lại cho mìu', score, unit: `ý hiểu rõ trên ${items.length}` });
+    if (c.alive) done(c, { key: 'feynman', title: 'Giảng lại cho Mìu', score, unit: `ý hiểu rõ trên ${items.length}` });
 }));
 
 feat('decks', 'learn', 'pen-to-square', 'Bộ thẻ của tôi', 'Tự soạn thẻ, dán từ Quizlet hay Excel đều được', c => {
@@ -10003,13 +10068,13 @@ feat('pairs', 'brain', 'puzzle-piece', 'Lật hình tìm cặp', 'Nhớ vị tr�
     run();
 });
 
-// ----- Của tôi: hồ sơ, nhiệm vụ, mìu -----
+// ----- Của tôi: hồ sơ, nhiệm vụ, mèo Mìu -----
 feat('profile', 'me', 'id-badge', 'Hồ sơ và huy hiệu', 'Cấp độ, chuỗi ngày, bộ huy hiệu', c => {
     checkBadges(); save();
     const xp = gm.s.xp || 0, L = gm.lvl(), lo = 50 * (L - 1) ** 2, hi = 50 * L * L;
     const got = BADGES.filter(b => S.badges[b[0]]).length;
     c.html(`<div class="kx-col kx-wide"><div class="kx-panel liquid-glass kx-center"><p class="kx-cap">Cấp độ</p><p class="kx-big">${roman(L)}</p><div class="kx-bar" style="width:100%"><i style="width:${(xp - lo) / (hi - lo) * 100}%"></i></div><p class="kx-sub">${xp} điểm kinh nghiệm · còn ${hi - xp} nữa lên cấp</p>
-        <div class="kx-row">${[['fire-flame-simple', gm.streak(), 'ngày liền'], ['check', S.c.correct || 0, 'câu đúng'], ['gamepad', S.c.games || 0, 'ván chơi'], ['fish', S.fish, 'cá cho mìu']].map(([i, v, l]) => `<span class="kx-chip">${ic(i)} ${v} ${l}</span>`).join('')}</div>${B('share', ic('share-nodes') + ' Khoe hồ sơ')}</div>
+        <div class="kx-row">${[['fire-flame-simple', gm.streak(), 'ngày liền'], ['check', S.c.correct || 0, 'câu đúng'], ['gamepad', S.c.games || 0, 'ván chơi'], ['fish', S.fish, 'cá cho Mìu']].map(([i, v, l]) => `<span class="kx-chip">${ic(i)} ${v} ${l}</span>`).join('')}</div>${B('share', ic('share-nodes') + ' Khoe hồ sơ')}</div>
         <h3 class="kx-h">Huy hiệu ${got}/${BADGES.length}</h3><div class="kx-grid">${BADGES.map(([id, i, n, d]) => `<div class="kx-li"${S.badges[id] ? '' : ' style="opacity:.4"'}><div class="kx-cico">${ic(S.badges[id] ? i : 'lock')}</div><span><b>${n}</b><br><small class="kx-sub">${d}</small></span></div>`).join('')}</div></div>`);
     c.acts.share = () => shareCard('Cấp ' + roman(L), S.c.correct || 0, 'câu trả lời đúng');
 });
@@ -10034,7 +10099,7 @@ feat('quests', 'me', 'gift', 'Nhiệm vụ và phần thưởng', 'Ba việc m�
 const GIFTS = [[5, 'vòng cổ chuông'], [15, 'nơ'], [30, 'kính'], [50, 'vương miện']];
 function miuSVG(mood, fed) {
     const eyes = mood === 'sleep' ? '<path d="M70 93q8 7 16 0M114 93q8 7 16 0"/>' : mood === 'happy' ? '<path d="M70 96q8-11 16 0M114 96q8-11 16 0"/>' : '<circle cx="78" cy="93" r="6" fill="#fff"/><circle cx="122" cy="93" r="6" fill="#fff"/>';
-    return `<svg viewBox="0 0 200 200" style="width:13rem;height:13rem" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="mìu">
+    return `<svg viewBox="0 0 200 200" style="width:13rem;height:13rem" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mèo Mìu">
         <path d="M62 148q-14 32 6 42h64q20-10 6-42"/><path d="M138 188q36 2 32-28q-2-14-14-10"/>
         <path d="M52 80L46 32l34 22q20-7 40 0l34-22-6 48q10 16 8 34-4 36-56 38-52-2-56-38-2-18 8-34z" fill="#0c0c0c"/>
         ${eyes}<path d="M96 104h8l-4 5z" fill="#fff"/><path d="${mood === 'hungry' ? 'M90 122q10-9 20 0' : 'M88 114q6 8 12 0q6 8 12 0'}"/>
@@ -10044,17 +10109,17 @@ function miuSVG(mood, fed) {
         ${fed >= 30 ? '<circle cx="78" cy="93" r="15"/><circle cx="122" cy="93" r="15"/><path d="M93 93h14"/>' : ''}
         ${fed >= 50 ? '<path d="M78 40l3-24 11 14 8-22 8 22 11-14 3 24q-22-6-44 0z" fill="#fff"/>' : ''}</svg>`;
 }
-feat('pet', 'me', 'cat', 'Nuôi mìu', 'Học để kiếm cá, cho mìu ăn, mở đồ mới', c => {
+feat('pet', 'me', 'cat', 'Nuôi mèo Mìu', 'Học để kiếm cá, cho Mìu ăn, mở đồ mới', c => {
     const paint = say => {
         const h = new Date().getHours(), mood = h >= 23 || h < 5 ? 'sleep' : Date.now() - S.pet.last > 86400000 ? 'hungry' : 'happy';
         const next = GIFTS.find(([n]) => S.pet.fed < n);
-        c.html(`<div class="kx-col"><div class="kx-panel liquid-glass kx-center"><button type="button" class="kx-pet" data-a="poke" aria-label="Vuốt ve mìu">${miuSVG(mood, S.pet.fed)}</button><p class="kx-serif" aria-live="polite">${say || { sleep: 'mìu đang ngủ khò khò...', hungry: 'mìu đói rồi, cho miếng cá đi!', happy: 'mìu no và vui lắm.' }[mood]}</p><p class="kx-sub">Bạn có ${S.fish} cá · đã cho ăn ${S.pet.fed} lần${next ? ` · còn ${next[0] - S.pet.fed} lần nữa mở ${next[1]}` : ''}</p>${B('feed', ic('fish') + ' Cho ăn (3 cá)', { p: 1 })}<p class="kx-sub">Mỗi câu trả lời đúng được 1 cá, mỗi phiên tập trung được 5 cá.</p></div></div>`);
+        c.html(`<div class="kx-col"><div class="kx-panel liquid-glass kx-center"><button type="button" class="kx-pet" data-a="poke" aria-label="Vuốt ve Mìu">${miuSVG(mood, S.pet.fed)}</button><p class="kx-serif" aria-live="polite">${say || { sleep: 'Mìu đang ngủ khò khò...', hungry: 'Mìu đói rồi, cho miếng cá đi!', happy: 'Mìu no và vui lắm.' }[mood]}</p><p class="kx-sub">Bạn có ${S.fish} cá · đã cho ăn ${S.pet.fed} lần${next ? ` · còn ${next[0] - S.pet.fed} lần nữa mở ${next[1]}` : ''}</p>${B('feed', ic('fish') + ' Cho ăn (3 cá)', { p: 1 })}<p class="kx-sub">Mỗi câu trả lời đúng được 1 cá, mỗi phiên tập trung được 5 cá.</p></div></div>`);
     };
     c.acts.feed = () => {
         if (S.fish < 3) return toast('Hết cá rồi. Trả lời đúng vài câu để kiếm thêm nhé.');
         S.fish -= 3; S.pet.fed++; S.pet.last = Date.now(); checkBadges(); save(); sfx('right'); paint('Nhoàm nhoàm... ngon quá!');
     };
-    c.acts.poke = () => { sfx('click'); paint(pick(['Meo~', 'Gừ gừ...', 'Học tiếp đi, mìu cổ vũ!', 'Meo meo! Nay học được gì rồi?', 'mìu tin bạn làm được.'])); };
+    c.acts.poke = () => { sfx('click'); paint(pick(['Meo~', 'Gừ gừ...', 'Học tiếp đi, Mìu cổ vũ!', 'Meo meo! Nay học được gì rồi?', 'Mìu tin bạn làm được.'])); };
     paint();
 });
 
@@ -10223,6 +10288,164 @@ feat('board', 'play', 'ranking-star', 'Bảng xếp hạng tuần', 'So điểm 
     draw();
 });
 
+// ----- bảo trì tức thì + hẹn giờ kết thúc bảo trì toàn web -----
+// Giờ kết thúc nằm trong app_settings, khóa 'mt:reload' = {"at": mili giây}, chỉ có nghĩa khi 'mt:all' = '1'. Không cần chạy thêm SQL.
+// Đến giờ: bảo trì toàn web tự hết (app.mtOn('all') trả sai dù dòng 'mt:all' vẫn là '1') và mọi máy tự tải lại để nhận bản mới.
+// Tín hiệu tức thì: kênh broadcast 'site-mt'. Chỉ là cái chuông: máy nhận chuông thì hỏi lại bảng cài đặt (nên chuông giả cũng không làm sai được trạng thái).
+window.KXMT = (() => {
+    const KEY = 'mt:reload', DONE = 'mt_rl_done', RESUME = 'mt_resume', SOON = 600000;
+    let A = null, at = 0, armed = false, going = false, timer = 0, fine = 0, ch = null, hearT = 0, mode = '', picked = 0, chip = 0, chipTxt = '', hide = false, pill = null, up = false, raw, rawAt = 0;
+    const now = () => Date.now() + (typeof srvSkew === 'number' ? srvSkew : 0);
+    const p2 = n => String(n).padStart(2, '0');
+    const when = t => {
+        const d = new Date(t), mid = x => new Date(x).setHours(0, 0, 0, 0), k = Math.round((mid(d) - mid(now())) / 864e5);
+        return `${p2(d.getHours())}:${p2(d.getMinutes())} ${k === 0 ? 'hôm nay' : k === 1 ? 'ngày mai' : `ngày ${d.getDate()}/${d.getMonth() + 1}`}`;
+    };
+    const span = ms => {
+        const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s % 86400 / 3600);
+        return s >= 86400 ? `${Math.floor(s / 86400)} ngày ${h} giờ` : s >= 3600 ? `${h} giờ ${p2(Math.floor(s % 3600 / 60))} phút` : mmss(s);
+    };
+    const taking = () => !!A && !$('#viewQuiz')?.classList.contains('hidden') && !A.isSubmitted && !!A.questions?.length;
+    const parse = a => { // nhớ kết quả theo chuỗi gốc: mtOn() gọi rất nhiều lần
+        const r = (a || A)?.cfg?.[KEY];
+        if (r !== raw) { raw = r; try { const v = +JSON.parse(r || 'null')?.at; rawAt = v > 0 ? v : 0; } catch (e) { rawAt = 0; } }
+        return rawAt;
+    };
+    const over = a => { const n = parse(a); return n > 0 && n <= now(); }; // quá giờ hẹn: bảo trì toàn web đã hết
+    const done = () => { try { return localStorage.getItem(DONE); } catch (e) { return null; } };
+
+    // ----- tín hiệu tức thì -----
+    const ping = () => { try { ch?.send({ type: 'broadcast', event: 'mt', payload: {} }); } catch (e) {} };
+    const hear = () => { clearTimeout(hearT); hearT = setTimeout(() => A?.mtLoad(), rnd(700)); }; // lệch ngẫu nhiên cho server khỏi bị dồn cùng lúc
+    function live() {
+        // shortcut: nếu Realtime tắt hoặc quá hạn mức kết nối thì vẫn còn vòng hỏi 30 giây của trang
+        try { ch = supabaseClient.channel('site-mt').on('broadcast', { event: 'mt' }, hear).subscribe(s => { if (s === 'SUBSCRIBED') { if (up) hear(); up = true; } }); } catch (e) {}
+    }
+
+    // ----- phía học sinh: đếm ngược tới giờ kết thúc, đến giờ thì lưu bài rồi tải lại -----
+    function sync(a) {
+        A = a || A;
+        const n = parse(), on = A.cfg?.['mt:all'] === '1';
+        // đã hẹn thì giữ tới lúc tải lại, kể cả khi một đợt hỏi lại rơi đúng lúc vừa quá giờ
+        const want = on && n > 0 && done() !== String(n) && (armed && n === at || n > now());
+        if (n !== at || want !== armed) {
+            at = n; hide = false; armed = want; clearInterval(timer);
+            timer = armed ? setInterval(tick, 1000) : 0;
+        }
+        tick();
+    }
+    function tick() {
+        if (armed && at - now() > 0 && at - now() < 1200) { clearTimeout(fine); fine = setTimeout(tick, at - now() + 30); } // nhịp 1 giây lệch giờ: chốt đúng giờ hẹn
+        if (armed && at - now() <= 0) {
+            if (A.currentLoggedInUser) { armed = false; clearInterval(timer); timer = 0; return A.mtApply(); } // quản trị không bị tải lại: khỏi mất phần đang soạn
+            return navigator.onLine === false ? paint(0) : go(); // mất mạng thì chờ, tải lại lúc đó chỉ ra trang lỗi
+        }
+        paint(armed ? at - now() : 0);
+    }
+    function go() {
+        armed = false; going = true; clearInterval(timer); timer = 0;
+        try { localStorage.setItem(DONE, String(at)); if (taking()) { A.saveLocalStorage(); localStorage.setItem(RESUME, '1'); } } catch (e) {}
+        paint(0);
+        setTimeout(() => location.reload(), 400);
+    }
+    // thanh nhỏ ở đáy màn hình: chỉ quản trị thấy (học sinh đã bị màn bảo trì che). Quản trị không bị tải lại, chỉ học sinh.
+    function paint(ms) {
+        const on = armed || going, soon = going || ms <= SOON, wait = armed && ms <= 0; // wait: đến giờ nhưng đang mất mạng
+        if (!pill && on) { pill = Object.assign(document.createElement('div'), { className: 'kx-rl hidden', role: 'timer' }); document.body.append(pill); }
+        if (pill) {
+            if (soon) hide = false; // 10 phút cuối không cho ẩn
+            pill.classList.toggle('hidden', !on || hide || !!(A?.mtLocked || A?.mtHit('all'))); // học sinh bị khóa đã có đếm ngược trên màn bảo trì (mtLocked còn giữ tới lúc tải lại, kể cả khi vừa quá giờ)
+            pill.classList.toggle('hot', going || ms <= 10000);
+            const txt = going ? 'Đang cập nhật…' : wait ? 'Chờ có mạng để cập nhật…' : soon ? `Bảo trì kết thúc sau ${mmss(Math.ceil(ms / 1000))}` : `Bảo trì kết thúc lúc ${when(at)}`;
+            const html = `${ic('rotate')}<span>${txt}</span>${soon ? '' : `<button type="button" data-rl="x" aria-label="Ẩn thông báo">${ic('xmark')}</button>`}`;
+            if (pill.dataset.h !== html) { pill.dataset.h = html; pill.innerHTML = html; }
+        }
+        desc();
+        adm();
+    }
+    // màn bảo trì: thay {time} trong lời nhắn bằng thời gian còn lại tới giờ kết thúc (chưa hẹn thì "ít phút")
+    function desc() {
+        const src = $('[data-t=mt_desc]'), out = $('#mtDesc');
+        if (!src || !out) return;
+        const left = at - now(), t = armed && left > 0 ? span(left) : armed || going ? 'vài giây' : 'ít phút';
+        const txt = src.textContent.trim().replace(/\{time\}/g, t);
+        if (out.textContent !== txt) out.textContent = txt;
+    }
+    // sau khi tải lại: ai đang làm bài lúc đến giờ được đưa về đúng câu đang dở
+    function resume() {
+        let f = null;
+        try { f = localStorage.getItem(RESUME); localStorage.removeItem(RESUME); } catch (e) {}
+        if (f !== '1' || !A?.savedData) return;
+        Promise.resolve(A.resumeQuiz()).then(() => $('#viewQuiz')?.classList.contains('hidden') || toast('Đã cập nhật xong, bạn làm tiếp đúng câu đang dở.'));
+    }
+
+    // ----- phía quản trị: hộp chọn giờ lúc bật "Bảo trì toàn bộ web" + thẻ trạng thái trong tab Bảo trì -----
+    const local = t => { const d = new Date(t); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+    function adm() { // thẻ chỉ hiện khi toàn web đang bảo trì
+        const box = $('#rlAdm'), on = !!A?.mtOn('all');
+        if (!box) return;
+        box.classList.toggle('hidden', !on);
+        if (!on) return;
+        const sch = at > 0;
+        $('#rlNowTxt').textContent = sch ? `Bảo trì kết thúc lúc ${when(at)}` : 'Đang bảo trì toàn bộ web';
+        $('#rlSub').textContent = sch ? `Còn ${span(at - now())}. Lúc đó web tự mở lại và máy học sinh tự tải lại để nhận bản mới.` : 'Chưa hẹn giờ kết thúc: bảo trì kéo dài tới khi bạn bấm mở lại.';
+        $('#rlEdit').textContent = sch ? 'Đổi giờ' : 'Hẹn giờ kết thúc';
+        $('#rlOff').classList.toggle('hidden', !sch);
+    }
+    function form() {
+        $$('.rl-chip').forEach(b => b.classList.toggle('on', !picked && +b.dataset.v === chip));
+        const t = chip ? `sau ${chipTxt} kể từ lúc bạn bấm "${$('#rlGo').textContent}"` : picked ? `lúc ${when(picked)}` : '';
+        $('#rlHint').textContent = t ? `Bảo trì kết thúc ${t}. Lúc đó web tự mở lại, máy học sinh tự tải lại để nhận bản mới, ai đang làm bài được lưu và làm tiếp.` : 'Bảo trì kéo dài tới khi bạn bấm mở lại.';
+    }
+    function ask(m = 'on') { // m: 'on' = bật bảo trì toàn web, 'edit' = chỉ đổi giờ khi đang bảo trì
+        mode = m; chip = 0; chipTxt = ''; picked = m === 'edit' && at > now() ? at : 0;
+        $('#rlTitle').textContent = m === 'on' ? 'Bảo trì toàn bộ web' : 'Giờ kết thúc bảo trì';
+        $('#rlDesc').textContent = m === 'on' ? 'Mọi học sinh sẽ thấy màn hình bảo trì. Tài khoản quản trị vẫn vào bình thường.' : 'Chọn lại giờ web tự mở lại, hoặc "Đến khi tôi mở lại" để bỏ hẹn giờ.';
+        $('#rlGo').textContent = m === 'on' ? 'Bật bảo trì' : 'Lưu giờ';
+        $('#rlWhen').value = picked ? local(picked) : '';
+        $('#rlModal').classList.remove('hidden');
+        form();
+        $('.rl-chip')?.focus();
+    }
+    const shut = () => $('#rlModal')?.classList.add('hidden');
+    async function save() {
+        if (!A?.currentLoggedInUser) return;
+        const t = chip ? now() + chip * 1000 : picked;
+        if (t && !(t > now() + 5000)) return toast('Hãy chọn giờ ở tương lai.');
+        const rows = [{ key: KEY, value: t ? JSON.stringify({ at: t }) : '' }, ...(mode === 'on' ? [{ key: 'mt:all', value: '1' }] : [])];
+        const btn = $('#rlGo'); btn.disabled = true;
+        const { error } = await supabaseClient.from('app_settings').upsert(rows); // một lệnh: bật bảo trì và giờ kết thúc cùng lúc
+        btn.disabled = false;
+        if (!A.ok(error)) return;
+        rows.forEach(r => (A.cfg ||= {})[r.key] = r.value);
+        shut(); A.mtApply(); ping();
+        toast(mode === 'on' ? 'Đã bật bảo trì.' : t ? 'Đã đổi giờ kết thúc bảo trì.' : 'Đã bỏ hẹn giờ.');
+    }
+    function click(e) {
+        const b = e.target.closest('[data-rl]');
+        if (!b) return;
+        const k = b.dataset.rl;
+        if (k === 'x') { hide = true; return paint(at - now()); }
+        if (!A?.currentLoggedInUser) return;
+        if (k === 'edit') return ask('edit');
+        if (k === 'off') { mode = 'edit'; chip = picked = 0; return save(); }
+        if (k === 'close') return shut();
+        if (k === 'go') return save();
+        if (k === 'p') { chip = +b.dataset.v; chipTxt = b.textContent.trim(); picked = 0; $('#rlWhen').value = ''; form(); }
+    }
+    function typed() { const v = new Date($('#rlWhen').value).getTime(); picked = v > 0 ? v : 0; chip = 0; form(); }
+
+    function start() {
+        live();
+        document.addEventListener('click', click);
+        document.addEventListener('keydown', e => e.key === 'Escape' && shut());
+        $('#rlWhen')?.addEventListener('change', typed);
+        document.addEventListener('visibilitychange', () => document.hidden || tick());
+        setTimeout(resume, 1500);
+    }
+    return { sync, ping, start, desc, over, ask };
+})();
+
 // ----- khởi động: dựng khung, sự kiện, phím tắt, đồ nghề khi làm bài -----
 const modalOpen = () => !!document.querySelector('.fixed.inset-0.backdrop-blur-md:not(.hidden):not(#kx)');
 
@@ -10360,6 +10583,7 @@ function init() {
     ['questionText', 'essayQuestionDesc'].forEach(id => $('#' + id) && texts.observe($('#' + id), { childList: true, characterData: true, subtree: true }));
 
     window.KX = { open, close, state: () => (depth ? cur?.name || 'Trang chính' : null), guard };
+    window.KXMT.start();
     applyRead();
     watchQuiz();
     weekXp(); setInterval(() => board.send(false), 30000);
