@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-t="title" data-tl="Tiêu đề tab trình duyệt">Thon Côn Mìu - Ôn tập và luyện thi 2026</title>
+    <title data-t="title" data-tl="Tiêu đề tab trình duyệt">Lil Lão - Ôn tập và luyện thi 2026</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -414,7 +414,7 @@
                 <div onclick="app.goHome()" class="w-10 h-10 md:w-11 md:h-11 rounded-full liquid-glass flex items-center justify-center cursor-pointer transition transform hover:scale-105 active:scale-95 group shadow-xl">
                     <span class="font-heading-italic text-xl md:text-2xl text-white">T</span>
                 </div>
-                <span class="font-heading-italic text-lg md:text-xl text-white tracking-wide" data-t="brand" data-tl="Tên thương hiệu (góc trên bên trái)">Thon Côn Mìu</span>
+                <span class="font-heading-italic text-lg md:text-xl text-white tracking-wide" data-t="brand" data-tl="Tên thương hiệu (góc trên bên trái)">Lil Lão</span>
             </div>
 
             <div class="flex items-center md:hidden">
@@ -538,7 +538,7 @@
             </h1>
 
             <p class="text-sm md:text-base text-white/90 max-w-2xl mx-auto font-light leading-relaxed" data-t="hero_sub" data-tl="Dòng mô tả dưới tiêu đề lớn">
-                Có đề giữa kì, cuối kì và thi tuyển sinh, kèm bộ đề tự soạn của Thon Côn Mìu.
+                Có đề giữa kì, cuối kì và thi tuyển sinh, kèm bộ đề tự soạn của Lil Lão.
             </p>
 
             <div class="gm-hud" style="justify-content:center">
@@ -3513,9 +3513,10 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             if (!key || this.currentLoggedInUser || this.presOff) return;
             const s = this.presState(), j = JSON.stringify(s), now = Date.now();
             if (now - (this.presAt || 0) < (j === this.presLast ? 20000 : 4000)) return;
-            this.presLast = j; this.presAt = now;
+            const co = JSON.stringify([s.v, s.s, s.l, s.h]), chg = co !== this.presCo; // chỉ báo tức thì khi đổi màn hình/môn/bài, số câu để vòng hỏi 5 giây lo
+            this.presCo = co; this.presLast = j; this.presAt = now;
             supabaseClient.rpc('presence_ping', { p_key: key, p_hwid: this.hwid, p_state: { ...s, up: Math.round(performance.now() / 1000) } })
-                .then(({ data, error }) => { if (error?.code === 'PGRST202' || data?.error === 'not_allowed') this.presOff = true; }, () => {}); // chưa chạy SQL hoặc key bị reset: thôi gửi tới khi tải lại trang
+                .then(({ data, error }) => { if (error?.code === 'PGRST202' || data?.error === 'not_allowed') this.presOff = true; else if (chg) window.KXMT?.pres(); }, () => {}); // chưa chạy SQL hoặc key bị reset: thôi gửi tới khi tải lại trang
         }
 
         // Fingerprint HWID Generation
@@ -6536,11 +6537,12 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             clearInterval(this.presPoll);
             let n = 1;
             const tick = () => {
-                if (this.currentLoggedInUser?.username !== 'Thon') return clearInterval(this.presPoll);
+                if (this.currentLoggedInUser?.username !== 'Thon') { window.KXMT?.unwatch(); return clearInterval(this.presPoll); }
                 if (document.hidden || document.getElementById('adminModal')?.classList.contains('hidden')) return;
                 this.loadPresence();
                 if (n++ % 6 === 0) this.loadAdminAccounts();
             };
+            window.KXMT?.watch(() => { if (!document.hidden && !document.getElementById('adminModal')?.classList.contains('hidden')) this.loadPresence(); });
             tick(); this.presPoll = setInterval(tick, 5000);
         }
 
@@ -8500,7 +8502,7 @@ async function shareCard(title, big, unit) {
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.strokeRect(48, 48, 984, 984);
     x.fillStyle = '#fff'; x.textAlign = 'center';
     const text = (s, y, font) => { x.font = font; x.fillText(String(s), 540, y, 900); };
-    text($('[data-t="brand"]')?.textContent.trim() || 'Thon Côn Mìu', 170, 'italic 64px "Instrument Serif", serif');
+    text($('[data-t="brand"]')?.textContent.trim() || 'Lil Lão', 170, 'italic 64px "Instrument Serif", serif');
     text(title, 370, '500 44px "Be Vietnam Pro", sans-serif');
     text(big, 660, 'italic 270px "Instrument Serif", serif');
     text(unit, 750, '400 40px "Be Vietnam Pro", sans-serif');
@@ -10068,7 +10070,7 @@ feat('pairs', 'brain', 'puzzle-piece', 'Lật hình tìm cặp', 'Nhớ vị tr�
     run();
 });
 
-// ----- Của tôi: hồ sơ, nhiệm vụ, mèo Mìu -----
+// ----- Của tôi: hồ sơ, nhiệm vụ, mìu -----
 feat('profile', 'me', 'id-badge', 'Hồ sơ và huy hiệu', 'Cấp độ, chuỗi ngày, bộ huy hiệu', c => {
     checkBadges(); save();
     const xp = gm.s.xp || 0, L = gm.lvl(), lo = 50 * (L - 1) ** 2, hi = 50 * L * L;
@@ -10099,7 +10101,7 @@ feat('quests', 'me', 'gift', 'Nhiệm vụ và phần thưởng', 'Ba việc m�
 const GIFTS = [[5, 'vòng cổ chuông'], [15, 'nơ'], [30, 'kính'], [50, 'vương miện']];
 function miuSVG(mood, fed) {
     const eyes = mood === 'sleep' ? '<path d="M70 93q8 7 16 0M114 93q8 7 16 0"/>' : mood === 'happy' ? '<path d="M70 96q8-11 16 0M114 96q8-11 16 0"/>' : '<circle cx="78" cy="93" r="6" fill="#fff"/><circle cx="122" cy="93" r="6" fill="#fff"/>';
-    return `<svg viewBox="0 0 200 200" style="width:13rem;height:13rem" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mèo Mìu">
+    return `<svg viewBox="0 0 200 200" style="width:13rem;height:13rem" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="mìu">
         <path d="M62 148q-14 32 6 42h64q20-10 6-42"/><path d="M138 188q36 2 32-28q-2-14-14-10"/>
         <path d="M52 80L46 32l34 22q20-7 40 0l34-22-6 48q10 16 8 34-4 36-56 38-52-2-56-38-2-18 8-34z" fill="#0c0c0c"/>
         ${eyes}<path d="M96 104h8l-4 5z" fill="#fff"/><path d="${mood === 'hungry' ? 'M90 122q10-9 20 0' : 'M88 114q6 8 12 0q6 8 12 0'}"/>
@@ -10109,7 +10111,7 @@ function miuSVG(mood, fed) {
         ${fed >= 30 ? '<circle cx="78" cy="93" r="15"/><circle cx="122" cy="93" r="15"/><path d="M93 93h14"/>' : ''}
         ${fed >= 50 ? '<path d="M78 40l3-24 11 14 8-22 8 22 11-14 3 24q-22-6-44 0z" fill="#fff"/>' : ''}</svg>`;
 }
-feat('pet', 'me', 'cat', 'Nuôi mèo Mìu', 'Học để kiếm cá, cho Mìu ăn, mở đồ mới', c => {
+feat('pet', 'me', 'cat', 'Nuôi mìu', 'Học để kiếm cá, cho Mìu ăn, mở đồ mới', c => {
     const paint = say => {
         const h = new Date().getHours(), mood = h >= 23 || h < 5 ? 'sleep' : Date.now() - S.pet.last > 86400000 ? 'hungry' : 'happy';
         const next = GIFTS.find(([n]) => S.pet.fed < n);
@@ -10322,6 +10324,21 @@ window.KXMT = (() => {
         try { ch = supabaseClient.channel('site-mt').on('broadcast', { event: 'mt' }, hear).subscribe(s => { if (s === 'SUBSCRIBED') { if (up) hear(); up = true; } }); } catch (e) {}
     }
 
+    // ----- online tức thì: máy học sinh báo khi đổi màn hình / môn / bài, bảng của chủ nghe rồi hỏi lại admin_presence -----
+    // Học sinh gửi qua REST và không nghe kênh 'site-pr' nên chỉ chủ nhận tin (không nhân lên theo số máy). Số câu đang làm vẫn theo vòng hỏi 5 giây.
+    let pc = null, pw = null, pwT = 0;
+    const pres = () => {
+        try {
+            pc ||= supabaseClient.channel('site-pr');
+            (pc.httpSend ? pc.httpSend('pr', {}) : Promise.reject()).catch(() => pc.send({ type: 'broadcast', event: 'pr', payload: {} }));
+        } catch (e) {}
+    };
+    const unwatch = () => { clearTimeout(pwT); if (pw) { try { supabaseClient.removeChannel(pw); } catch (e) {} pw = null; } };
+    const watch = cb => {
+        unwatch();
+        try { pw = supabaseClient.channel('site-pr').on('broadcast', { event: 'pr' }, () => { clearTimeout(pwT); pwT = setTimeout(cb, 250); }).subscribe(); } catch (e) {}
+    };
+
     // ----- phía học sinh: đếm ngược tới giờ kết thúc, đến giờ thì lưu bài rồi tải lại -----
     function sync(a) {
         A = a || A;
@@ -10443,7 +10460,7 @@ window.KXMT = (() => {
         document.addEventListener('visibilitychange', () => document.hidden || tick());
         setTimeout(resume, 1500);
     }
-    return { sync, ping, start, desc, over, ask };
+    return { sync, ping, start, desc, over, ask, pres, watch, unwatch };
 })();
 
 // ----- khởi động: dựng khung, sự kiện, phím tắt, đồ nghề khi làm bài -----
