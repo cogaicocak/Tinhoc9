@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-t="title" data-tl="Tiêu đề tab trình duyệt">Lil Lão - Ôn tập và luyện thi 2026</title>
+    <title data-t="title" data-tl="Tiêu đề tab trình duyệt">Thon Côn Mìu - Ôn tập và luyện thi 2026</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -414,7 +414,7 @@
                 <div onclick="app.goHome()" class="w-10 h-10 md:w-11 md:h-11 rounded-full liquid-glass flex items-center justify-center cursor-pointer transition transform hover:scale-105 active:scale-95 group shadow-xl">
                     <span class="font-heading-italic text-xl md:text-2xl text-white">T</span>
                 </div>
-                <span class="font-heading-italic text-lg md:text-xl text-white tracking-wide" data-t="brand" data-tl="Tên thương hiệu (góc trên bên trái)">Lil Lão</span>
+                <span class="font-heading-italic text-lg md:text-xl text-white tracking-wide" data-t="brand" data-tl="Tên thương hiệu (góc trên bên trái)">Thon Côn Mìu</span>
             </div>
 
             <div class="flex items-center md:hidden">
@@ -538,7 +538,7 @@
             </h1>
 
             <p class="text-sm md:text-base text-white/90 max-w-2xl mx-auto font-light leading-relaxed" data-t="hero_sub" data-tl="Dòng mô tả dưới tiêu đề lớn">
-                Có đề giữa kì, cuối kì và thi tuyển sinh, kèm bộ đề tự soạn của Lil Lão.
+                Có đề giữa kì, cuối kì và thi tuyển sinh, kèm bộ đề tự soạn của Thon Côn Mìu.
             </p>
 
             <div class="gm-hud" style="justify-content:center">
@@ -794,10 +794,25 @@
                     </div>
                     <span class="px-3 py-1 rounded-full liquid-glass text-[10px] font-mono text-white/80">Tổng Hợp</span>
                     <h3 class="font-heading-italic text-3xl text-white mt-3 group-hover:text-white transition leading-tight">Bài tổng hợp</h3>
-                    <p class="text-xs text-white/80 font-light leading-relaxed mt-2">Trộn cả phần 1 và phần 2 trong một bài.</p>
+                    <p class="text-xs text-white/80 font-light leading-relaxed mt-2">Trộn mọi phần trong một bài.</p>
                 </div>
                 <div class="flex items-center justify-between text-xs font-semibold text-white/90 pt-4 border-t border-white/10">
                     <span id="countAllBadge">Đang tải...</span>
+                    <span class="flex items-center group-hover:translate-x-1 transition">Bắt đầu <i class="fa-solid fa-arrow-right ml-1.5"></i></span>
+                </div>
+            </div>
+
+            <div id="cardModePart3" data-mk="part3" onclick="app.openQuestionCountSelector('part3')" class="liquid-glass rounded-[1.75rem] p-6 min-h-[340px] flex flex-col justify-between morph-btn cursor-pointer group">
+                <div>
+                    <div class="w-12 h-12 rounded-2xl liquid-glass flex items-center justify-center text-white text-xl mb-6">
+                        <i class="fa-solid fa-keyboard"></i>
+                    </div>
+                    <span class="px-3 py-1 rounded-full liquid-glass text-[10px] font-mono text-white/80">Phần 3</span>
+                    <h3 class="font-heading-italic text-3xl text-white mt-3 group-hover:text-white transition leading-tight">Trả lời ngắn</h3>
+                    <p class="text-xs text-white/80 font-light leading-relaxed mt-2">Tự gõ đáp án là một số hoặc vài chữ, máy tự chấm.</p>
+                </div>
+                <div class="flex items-center justify-between text-xs font-semibold text-white/90 pt-4 border-t border-white/10">
+                    <span id="countPart3Badge">Đang tải...</span>
                     <span class="flex items-center group-hover:translate-x-1 transition">Bắt đầu <i class="fa-solid fa-arrow-right ml-1.5"></i></span>
                 </div>
             </div>
@@ -1505,7 +1520,7 @@
                             <textarea id="qeText" class="qe-ta" spellcheck="false" oninput="app.qeInput()" onpaste="app.qePaste(event)" aria-label="Dán câu hỏi vào đây" placeholder="Dán đề từ Word, PDF, trang web hoặc AI vào đây. Ví dụ:&#10;&#10;Câu 1: 2 + 2 = ?&#10;A. 3&#10;*B. 4&#10;C. 5&#10;D. 6&#10;&#10;Đáp án đúng: đánh dấu * trước chữ cái, hoặc ghi &quot;Đáp án: B&quot;, hoặc để bảng đáp án ở cuối."></textarea>
                             <input id="qeKey" class="qe-in" oninput="app.qeKeyInput()" placeholder="Đáp án nhanh: ABCDA… hoặc 1A 2C · Đúng/Sai: ĐSĐS ĐĐSS" aria-label="Đáp án nhanh">
                             <details class="qe-more">
-                                <summary>Xem mẫu đầy đủ (cả 3 loại câu)</summary>
+                                <summary>Xem mẫu đầy đủ (cả 4 loại câu)</summary>
 <pre class="qe-pre">Bài 2
 
 Câu 1: Nghiệm của $x + 1 = 3$ là
@@ -1522,7 +1537,12 @@ d) Đồ thị nhận Ox làm trục đối xứng (S)
 Câu 3: Nêu định lí Vi-ét.
 Trả lời: Tổng hai nghiệm bằng -b/a, tích bằng c/a.
 
-Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, thẻ tự luận], "bai_2": [...]}</pre>
+Phần III. Trả lời ngắn
+Câu 4: Giải $2x = 9$, viết kết quả dạng số thập phân.
+Đáp án: 4,5 | 4.5
+Giải thích: Chia hai vế cho 2.
+
+Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, câu trả lời ngắn, thẻ tự luận], "bai_2": [...]}</pre>
                             </details>
                         </div>
                         <div class="qe-col">
@@ -1546,7 +1566,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
             <section id="ctxPaneList" class="hidden">
                 <div class="qe-bar">
                     <input id="ctxFSearch" type="search" class="qe-in qe-grow" placeholder="Tìm trong câu hỏi, phương án, giải thích…" oninput="app.ctxRefilter()" aria-label="Tìm câu hỏi">
-                    <select id="ctxFType" class="qe-in" onchange="app.qeTree()" aria-label="Lọc loại câu"><option value="">Mọi loại câu</option><option value="part1">Trắc nghiệm</option><option value="part2">Đúng / Sai</option><option value="essay">Tự luận</option></select>
+                    <select id="ctxFType" class="qe-in" onchange="app.qeTree()" aria-label="Lọc loại câu"><option value="">Mọi loại câu</option><option value="part1">Trắc nghiệm</option><option value="part2">Đúng / Sai</option><option value="part3">Trả lời ngắn</option><option value="essay">Tự luận</option></select>
                     <select id="ctxFPeriod" class="qe-in" onchange="app.qeTree()" aria-label="Lọc kỳ thi">
                         <option value="*">Mọi kỳ thi</option><option value="">Chưa gắn kỳ</option><option value="giua_ki_1">Giữa kì 1</option><option value="cuoi_ki_1">Cuối kì 1</option><option value="giua_ki_2">Giữa kì 2</option><option value="cuoi_ki_2">Cuối kì 2</option><option value="tuyen_sinh">Thi tuyển sinh</option>
                     </select>
@@ -2628,16 +2648,37 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
         renderMathInElement(e, TEX);
     });
 
+    // ===== Trả lời ngắn: học sinh tự gõ đáp án, máy tự chấm =====
+    // short = đáp án đúng; nhiều cách viết cùng đúng thì ngăn bằng dấu | (ví dụ "0,5 | 1/2").
+    // Số so theo giá trị (6,195 = 6.195) và bỏ đơn vị gõ kèm ("6195 J" = 6195); chữ so không phân biệt hoa thường, dấu và khoảng trắng.
+    // shortcut: không hiểu phân số, mũ, căn; muốn nhận "1/2" cho 0,5 thì ghi cả hai cách trong đáp án. Nâng cấp khi có môn cần so biểu thức.
+    const shortList = v => [v].flat().filter(x => x != null).flatMap(x => String(x).split('|')).map(x => x.trim()).filter(Boolean);
+    const shortKey = s => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[\s\u00a0]+/g, '').replace(/[.!]+$/, '');
+    // Số ở đầu chuỗi, phần còn lại (nếu có) phải là đơn vị bắt đầu bằng chữ, °, %: "1/2" hay "3-4" không phải số + đơn vị
+    const shortNum = s => {
+        const m = /^([+-]?(?:\d+[.,]?\d*|[.,]\d+)(?:e[+-]?\d+)?)(.*)$/i.exec(String(s ?? '').normalize('NFKD').replace(/[−–—]/g, '-').replace(/[\s\u00a0]+/g, ''));
+        return m && (!m[2] || /^[\p{L}°%]/u.test(m[2])) ? +m[1].replace(',', '.') : null;
+    };
+    const shortOk = (q, ans) => {
+        const a = String(ans ?? ''), x = a.trim() ? shortNum(a) : undefined;
+        return x !== undefined && shortList(q.short).some(w => {
+            const y = shortNum(w);
+            return x !== null && y !== null ? Math.abs(x - y) <= 1e-9 * Math.abs(y) : shortKey(a) === shortKey(w);
+        });
+    };
+    const DRAFT = new WeakMap(); // chữ đang gõ dở ở chế độ Luyện (chưa bấm Kiểm tra), để vẽ lại câu không mất chữ
+
     // Điểm một câu từ 0 đến 1. Đúng/Sai 4 ý chấm theo thang đề thật: 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · đủ 4 ý 1
     const credit = (q, ans) => {
+        if (q.short != null) return +shortOk(q, ans);
         if (!q.statements) return +(ans !== undefined && Number(ans) === Number(q.correct));
         const k = q.statements.filter((s, i) => ans?.[i] === s.answer).length;
         return q.statements.length === 4 ? [0, .1, .25, .5, 1][k] : k / q.statements.length;
     };
 
-    // Đề mô phỏng: [tên, số câu Phần 1, số câu Phần 2, số phút]. Con số mẫu, sửa theo đề thật của trường hoặc tỉnh.
+    // Đề mô phỏng: [tên, số câu Phần 1, số câu Phần 2, số phút, số câu Phần 3 (chỉ tính khi môn có câu trả lời ngắn)]. Con số mẫu, sửa theo đề thật của trường hoặc tỉnh.
     // shortcut: một bộ cấu trúc chung cho mọi môn; cần riêng từng môn thì đổi thành bảng theo mã môn.
-    const EXAM_PRESETS = [['Kiểm tra 15 phút', 10, 0, 15], ['Kiểm tra 45 phút', 18, 2, 45], ['Thi thử 90 phút', 18, 4, 90]];
+    const EXAM_PRESETS = [['Kiểm tra 15 phút', 10, 0, 15, 0], ['Kiểm tra 45 phút', 18, 2, 45, 2], ['Thi thử 90 phút', 18, 4, 90, 6]];
 
     // Tìm câu hỏi: bỏ dấu và hoa thường để gõ "dinh ly" vẫn ra "Định lý". leaves gom mọi chữ trong câu, bỏ qua tên trường.
     const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
@@ -2719,22 +2760,23 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
 
     const KIND = { part1: 'trắc nghiệm', part2: 'Đúng/Sai', essay: 'thẻ tự luận' };
 
-    const kindOf = it => !it || typeof it !== 'object' ? '' : Array.isArray(it.statements) ? 'part2' : Array.isArray(it.options) ? 'part1' : typeof it.answer === 'string' ? 'essay' : '';
+    const kindOf = it => !it || typeof it !== 'object' ? '' : Array.isArray(it.statements) ? 'part2' : Array.isArray(it.options) ? 'part1' : it.short != null ? 'part3' : typeof it.answer === 'string' ? 'essay' : '';
 
     // ===== SOẠN CÂU HỎI: phần lõi không đụng giao diện (có test riêng) =====
-    const QE_TYPES = ['part1', 'part2', 'essay'];
-    const QE_NAME = { part1: 'Trắc nghiệm nhiều lựa chọn', part2: 'Trắc nghiệm đúng sai', essay: 'Tự luận' };
-    const QE_SHORT = { part1: 'Trắc nghiệm', part2: 'Đúng / Sai', essay: 'Tự luận' };
+    const QE_TYPES = ['part1', 'part2', 'part3', 'essay'];
+    const QE_NAME = { part1: 'Trắc nghiệm nhiều lựa chọn', part2: 'Trắc nghiệm đúng sai', part3: 'Trả lời ngắn', essay: 'Tự luận' };
+    const QE_SHORT = { part1: 'Trắc nghiệm', part2: 'Đúng / Sai', part3: 'Trả lời ngắn', essay: 'Tự luận' };
     const QE_PERIOD = { giua_ki_1: 'Giữa kì 1', cuoi_ki_1: 'Cuối kì 1', giua_ki_2: 'Giữa kì 2', cuoi_ki_2: 'Cuối kì 2', tuyen_sinh: 'Thi tuyển sinh' };
     const qeLetter = i => String.fromCharCode(65 + i);
 
     // Một dòng của bảng questions có thể chứa nhiều câu (dạng cũ: mảng, hoặc {part1, part2, essay}). Trả về từng câu thật.
     const qeItems = row => {
         const c = row.content;
-        if (c && typeof c === 'object' && !Array.isArray(c) && (c.part1 || c.part2 || c.essay)) {
+        if (c && typeof c === 'object' && !Array.isArray(c) && (c.part1 || c.part2 || c.part3 || c.essay)) {
             const out = [];
             (Array.isArray(c.part1) ? c.part1 : []).forEach(q => out.push({ k: 'part1', q }));
             (Array.isArray(c.part2) ? c.part2 : []).forEach(q => out.push({ k: 'part2', q }));
+            (Array.isArray(c.part3) ? c.part3 : []).forEach(q => out.push({ k: 'part3', q }));
             if (Array.isArray(c.essay)) c.essay.forEach(q => out.push({ k: 'essay', q, m: q?.model || 'Mẫu 1' }));
             else if (c.essay && typeof c.essay === 'object') Object.entries(c.essay).forEach(([m, l]) => [l].flat().forEach(q => out.push({ k: 'essay', q, m })));
             return out;
@@ -2743,14 +2785,14 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
         return list.map(q => ({ k: row.type, q, m: row.type === 'essay' ? (Array.isArray(c) ? q?.model : c?.model) || 'Mẫu 1' : undefined }));
     };
     // Dòng "gộp" = không phải một câu đơn, phải tách trước khi sửa bằng form
-    const qeBundle = row => !row.content || typeof row.content !== 'object' || Array.isArray(row.content) || !!(row.content.part1 || row.content.part2 || row.content.essay) || (row.type === 'essay' && Array.isArray(row.content.items));
+    const qeBundle = row => !row.content || typeof row.content !== 'object' || Array.isArray(row.content) || !!(row.content.part1 || row.content.part2 || row.content.part3 || row.content.essay) || (row.type === 'essay' && Array.isArray(row.content.items));
 
-    // Đếm theo bài: số MỤC = số loại câu có trong bài (tối đa 3), không phải số câu
+    // Đếm theo bài: số MỤC = số loại câu có trong bài (tối đa 4), không phải số câu
     const qeStats = rows => {
-        const n = { part1: 0, part2: 0, essay: 0 };
+        const n = { part1: 0, part2: 0, part3: 0, essay: 0 };
         rows.forEach(r => qeItems(r).forEach(it => { if (it.q && n[it.k] !== undefined) n[it.k]++; }));
         const kinds = QE_TYPES.filter(k => n[k]);
-        return { n, kinds, total: n.part1 + n.part2 + n.essay };
+        return { n, kinds, total: n.part1 + n.part2 + n.part3 + n.essay };
     };
 
     const qeCorrect = c => {
@@ -2774,6 +2816,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
             return out;
         }
         if (blank(c.question)) out.push('thiếu nội dung câu hỏi');
+        if (type === 'part3') { if (!shortList(c.short).length) out.push('chưa có đáp án'); return out; }
         if (type === 'essay') { if (blank(c.answer)) out.push('chưa có đáp án mẫu'); return out; }
         const op = Array.isArray(c.options) ? c.options : [];
         if (op.length < 2) out.push('cần ít nhất 2 phương án');
@@ -2791,11 +2834,12 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
     const qeNorm = s => String(s ?? '').normalize('NFC').toLowerCase().replace(/\s+/g, ' ').replace(/[\s.:?!]+$/, '').trim();
     const qeKey = (type, c) => type === 'part2' ? ['2', qeNorm(c?.context), ...(c?.statements || []).map(s => qeNorm(s?.text)).sort()].join('|')
         : type === 'essay' ? 'e|' + qeNorm(c?.question)
+        : type === 'part3' ? '3|' + qeNorm(c?.question) + '|' + (c?.image || '')
         : ['1', qeNorm(c?.question), c?.image || '', ...(c?.options || []).map(qeNorm).sort()].join('|');
 
     const qeTitle = (type, c) => String((type === 'part2' ? c?.context || c?.statements?.[0]?.text : c?.question || c?.title) || '(chưa có nội dung)').replace(/\s+/g, ' ').trim();
     const qeBadge = (type, c) => type === 'part1' ? (qeCorrect(c || {}) >= 0 ? qeLetter(qeCorrect(c)) : '?')
-        : type === 'part2' ? (c?.statements || []).map(s => s?.answer === true ? 'Đ' : s?.answer === false ? 'S' : '?').join('') : '';
+        : type === 'part2' ? (c?.statements || []).map(s => s?.answer === true ? 'Đ' : s?.answer === false ? 'S' : '?').join('') : type === 'part3' ? (shortList(c?.short)[0] || '?').slice(0, 14) : '';
 
     // ===== Đọc câu hỏi từ chữ dán vào (Word, PDF, AI) hoặc JSON =====
     // Trong JSON, "\frac" gõ một gạch bị đọc thành ký tự lạ (\f) rồi lưu hỏng: nhân đôi gạch trước lệnh LaTeX.
@@ -2816,12 +2860,12 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
             const at = /position (\d+)/.exec(e.message), before = at && src.slice(0, +at[1]).split('\n');
             return { items: [], error: before ? `JSON lỗi ở dòng ${before.length}, cột ${before.at(-1).length + 1}: thiếu dấu phẩy, ngoặc hoặc dấu nháy?` : 'JSON chưa hợp lệ: kiểm tra dấu ngoặc ở cuối.' };
         }
-        const obj = o => !!o && typeof o === 'object' && !Array.isArray(o), combined = o => obj(o) && !!(o.part1 || o.part2 || o.essay);
+        const obj = o => !!o && typeof o === 'object' && !Array.isArray(o), combined = o => obj(o) && !!(o.part1 || o.part2 || o.part3 || o.essay);
         if (obj(j) && j.tables) return { items: [], error: 'Đây là file sao lưu cả trang, không phải file câu hỏi.' };
         const items = [];
         const add = (q, lesson, kind, model) => {
             const k = kind || kindOf(q);
-            if (!k || !obj(q)) return items.push({ type: 'part1', lesson, content: {}, problems: [`mục ${items.length + 1}: không nhận ra dạng câu (cần options, statements hoặc answer)`] });
+            if (!k || !obj(q)) return items.push({ type: 'part1', lesson, content: {}, problems: [`mục ${items.length + 1}: không nhận ra dạng câu (cần options, statements, short hoặc answer)`] });
             if (k === 'essay' && Array.isArray(q.items)) return q.items.forEach(x => add(x, lesson, 'essay', x?.model || q.model));
             const { exam_period, ...rest } = q;
             items.push({ type: k, lesson, period: exam_period || undefined, content: model && model !== 'Mẫu 1' && !rest.model ? { ...rest, model } : rest });
@@ -2864,7 +2908,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
         if (f.length > (part ? 300 : 90)) return '';
         const t = f.slice((part || roman)?.[0].length || 0);
         if (!part && !roman && !/^((cau )?(hoi )?(trac nghiem( khach quan)?( nhieu( phuong an)? lua chon)?( dung\W{0,3}sai)?|dung\W{0,3}sai|tu luan|tra loi ngan))\W*$/.test(t)) return '';
-        return /dung\W{0,3}(hay |hoac )?sai/.test(t) ? 'part2' : /tu luan|tra loi ngan/.test(t) ? 'essay' : /trac nghiem/.test(t) ? 'part1' : '';
+        return /dung\W{0,3}(hay |hoac )?sai/.test(t) ? 'part2' : /tra loi ngan/.test(t) ? 'part3' : /tu luan/.test(t) ? 'essay' : /trac nghiem/.test(t) ? 'part1' : '';
     };
 
     // "A. 1   B. 2   C. 3   D. 4" trên một dòng -> {pre, parts}. Chỉ tách khi chữ cái nối tiếp nhau.
@@ -2895,8 +2939,8 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
         const n = b.opts.length;
         if (b.pre && n < 2 && !b.sts.length && !b.expl.length) return null; // tiêu đề đề thi đứng trước câu đầu
         const stem = b.stem.join('\n').trim(), expl = b.expl.join('\n').trim();
-        const tf = b.sts.length && (b.hint === 'part2' || (b.hint !== 'essay' && (b.tf || b.sts.length === 4 || b.sts.some(x => x.val !== undefined || x.mark))));
-        const type = n >= 2 ? 'part1' : tf ? 'part2' : n || (b.hint === 'part1' && !expl) ? 'part1' : 'essay';
+        const tf = b.sts.length && (b.hint === 'part2' || (b.hint !== 'essay' && b.hint !== 'part3' && (b.tf || b.sts.length === 4 || b.sts.some(x => x.val !== undefined || x.mark))));
+        const type = n >= 2 ? 'part1' : tf ? 'part2' : b.hint === 'part3' && !n ? 'part3' : n || (b.hint === 'part1' && !expl) ? 'part1' : 'essay';
         let content;
         if (type === 'part1') {
             const marks = b.opts.map(o => o.mark), bolds = b.opts.map(o => o.bold), one = a => a.filter(Boolean).length === 1 ? a.indexOf(true) : -1;
@@ -2910,10 +2954,17 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
                 const v = b.tf?.length === b.sts.length ? b.tf[i] : x.val ?? (useMarks ? x.mark : undefined);
                 return v === undefined ? { text: x.text } : { text: x.text, answer: v };
             }) };
-        } else content = { question: [stem, ...b.sts.map(x => x.raw.replace(/^\*\s*/, ''))].filter(Boolean).join('\n'), answer: expl };
+        } else {
+            const question = [stem, ...b.sts.map(x => x.raw.replace(/^\*\s*/, ''))].filter(Boolean).join('\n');
+            if (type === 'part3') { // trả lời ngắn: dòng đầu của phần đáp án là đáp án, các dòng sau là giải thích
+                const [first, ...more] = expl.split('\n'), rest = more.join('\n').trim();
+                content = { question, short: first.trim() };
+                if (rest) content.explanation = rest;
+            } else content = { question, answer: expl };
+        }
         if (b.img) content.image = b.img;
         if (b.explImg) content[type === 'essay' ? 'image' : 'explanationImage'] = b.explImg;
-        if (type !== 'essay' && expl) content.explanation = expl;
+        if (type !== 'essay' && type !== 'part3' && expl) content.explanation = expl;
         const item = { type, num: b.num, lesson: b.lesson, line: b.line, content };
         if (type === 'essay' && !expl && b.hint !== 'essay') item.problems = ['chưa thấy phương án A, B… hay dòng "Trả lời:"'];
         return item;
@@ -3084,7 +3135,10 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
             const expl = `<details class="qe-more"${c.explanation || imgs.explanationImage ? ' open' : ''}><summary>Giải thích (không bắt buộc)</summary>`
                 + qeArea('explanation', '', c.explanation, 2, 'Hiện cho học sinh sau khi trả lời') + qeImgHtml('explanationImage', imgs.explanationImage, 'Ảnh giải thích') + '</details>';
             const list = (label, tip, add) => `<p class="qe-lab">${label} <small>${tip}</small></p><div class="qe-rows">${rows}</div><button type="button" class="qe-link" data-act="addrow">+ ${add}</button>`;
-            const body = type === 'essay'
+            const body = type === 'part3'
+                ? qeArea('question', 'Câu hỏi', c.question, 3, 'Đề bài, ví dụ: Tính ... (làm tròn đến hàng đơn vị)') + qeImgHtml('image', imgs.image, 'Ảnh')
+                    + `<label class="qe-lab">Đáp án đúng <small>nhiều cách viết cùng đúng thì ngăn bằng dấu |</small><input class="qe-in" data-k="short" value="${qeEsc(shortList(c.short).join(' | '))}" placeholder="Ví dụ: 6195, hoặc 0,5 | 1/2"></label>` + expl
+                : type === 'essay'
                 ? `<div class="qe-two"><label class="qe-lab">Tiêu đề (không bắt buộc)<input class="qe-in" data-k="title" value="${qeEsc(c.title)}"></label><label class="qe-lab">Bộ thẻ<input class="qe-in" data-k="model" list="qeModels" value="${qeEsc(c.model)}" placeholder="Mẫu 1"></label></div>`
                     + qeArea('question', 'Câu hỏi', c.question, 3, 'Mặt trước của thẻ') + qeImgHtml('image', imgs.image, 'Ảnh') + qeArea('answer', 'Đáp án mẫu', c.answer, 5, 'Mặt sau của thẻ')
                 : type === 'part1'
@@ -3098,11 +3152,12 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
 
         const read = () => {
             const c = { ...base };
-            ['question', 'context', 'title', 'model', 'answer', 'explanation', 'options', 'correct', 'statements', 'image', 'explanationImage'].forEach(k => delete c[k]);
+            ['question', 'context', 'title', 'model', 'answer', 'explanation', 'options', 'correct', 'statements', 'short', 'image', 'explanationImage'].forEach(k => delete c[k]);
             const set = (k, v) => { if (v) c[k] = v; };
             const rows = $$('.qe-row').map(r => ({ text: r.querySelector('[data-row]').value.trim(), on: !!r.querySelector('button.qe-mark[aria-pressed="true"]'), v: r.querySelector('.qe-ds [aria-pressed="true"]')?.dataset.v }));
             while (rows.length && !rows.at(-1).text && !rows.at(-1).on && rows.at(-1).v === undefined) rows.pop();
-            if (type === 'essay') { set('title', val('title')); c.question = val('question'); c.answer = val('answer'); set('model', val('model')); }
+            if (type === 'part3') { c.question = val('question'); c.short = shortList(val('short')).join('|'); }
+            else if (type === 'essay') { set('title', val('title')); c.question = val('question'); c.answer = val('answer'); set('model', val('model')); }
             else if (type === 'part1') {
                 c.question = val('question'); c.options = rows.map(r => r.text);
                 const k = rows.findIndex(r => r.on); if (k >= 0) c.correct = k;
@@ -3177,7 +3232,7 @@ Cũng dán được JSON: {"bai_1": [câu trắc nghiệm, câu đúng/sai, th�
             if (!text.includes('\n')) return;
             const { items } = qeParse(text), it = items[0], c = it?.content;
             if (items.length > 1 && o.onMany) { e.preventDefault(); return o.onMany(text); }
-            if (items.length === 1 && (c.options?.length > 1 || c.statements?.length || c.answer)) {
+            if (items.length === 1 && (c.options?.length > 1 || c.statements?.length || c.short || c.answer)) {
                 e.preventDefault();
                 const was = initial;
                 load(it.type, c); initial = was;
@@ -3278,7 +3333,12 @@ b) <ý> (S)
 c) <ý> (Đ)
 d) <ý> (S)
 
-PHẦN III. TỰ LUẬN
+PHẦN III. TRẢ LỜI NGẮN
+Câu 1: <câu hỏi mà đáp án chỉ là một số hoặc vài chữ>
+Đáp án: <đáp án ngắn; nhiều cách viết cùng đúng thì ngăn bằng dấu |>
+Giải thích: <ngắn gọn>
+
+PHẦN IV. TỰ LUẬN
 Câu 1: <câu hỏi>
 Trả lời: <đáp án mẫu>
 
@@ -3417,7 +3477,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             this.selectedExamPeriodKey = null;
             this.rawSubjectQuestions = [];  
             this.adminKeysCache = [];
-            this.subjectData = { part1: [], part2: [], essay: {} };  
+            this.subjectData = { part1: [], part2: [], part3: [], essay: {} };  
 
             this.questions = [];  
             this.currentIndex = 0;  
@@ -5223,7 +5283,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const c = it.content, lesson = it.lesson === undefined ? this.qeMeta().lesson_num : it.lesson;
             const body = it.type === 'part1' ? (c.options || []).map((o, j) => `<button type="button" class="qe-opt" aria-pressed="${qeCorrect(c) === j}" onclick="app.qePick(${i},${j})"><b>${qeLetter(j)}</b><span>${qeEsc(o)}</span></button>`).join('')
                 : it.type === 'part2' ? (c.statements || []).map((s, j) => `<button type="button" class="qe-opt" aria-pressed="${s.answer === true}" onclick="app.qeFlip(${i},${j})"><b>${s.answer === true ? 'Đ' : s.answer === false ? 'S' : '?'}</b><span>${qeEsc(s.text)}</span></button>`).join('')
-                : c.answer ? `<p class="qe-note">Đáp án: ${qeEsc(c.answer)}</p>` : '';
+                : it.type === 'part3' ? (c.short != null ? `<p class="qe-note">Đáp án: ${qeEsc(shortList(c.short).join(' | '))}</p>` : '') : c.answer ? `<p class="qe-note">Đáp án: ${qeEsc(c.answer)}</p>` : '';
             return `<header><button type="button" class="qe-link" onclick="app.qeJump(${i})" title="Tới đoạn này trong ô nhập">${i + 1}. ${QE_SHORT[it.type]}</button>
                 <span class="qe-tag">${lesson == null ? 'Chung' : 'Bài ' + lesson}</span>${it.problems.length ? `<span class="qe-bad">${qeEsc(it.problems.join(', '))}</span>` : it.dup ? `<span class="qe-tag">${it.dup}</span>` : ''}</header>
                 <p class="qe-stem">${qeEsc(it.type === 'part2' ? c.context : c.question)}</p>${c.image ? '<p class="qe-note"><i class="fa-solid fa-image"></i> Có ảnh</p>' : ''}${body}${c.explanation ? `<p class="qe-note">Giải thích: ${qeEsc(c.explanation)}</p>` : ''}`;
@@ -5354,7 +5414,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const lessons = new Map();
             rows.forEach(r => {
                 const l = r.lesson_num == null ? 'c' : String(r.lesson_num);
-                const g = lessons.get(l) || lessons.set(l, { all: [], part1: [], part2: [], essay: [], mix: [] }).get(l);
+                const g = lessons.get(l) || lessons.set(l, { all: [], part1: [], part2: [], part3: [], essay: [], mix: [] }).get(l);
                 const kinds = [...new Set(qeItems(r).map(it => it.k))];
                 g.all.push(r);
                 g[kinds.length === 1 && QE_TYPES.includes(kinds[0]) ? kinds[0] : 'mix'].push(r);
@@ -5402,7 +5462,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const c = r.content || {}, id = qeEsc(r.id), pic = ref => ref ? `<img class="qe-thumb" data-ref="${qeEsc(ref)}" alt="Ảnh của câu">` : '';
             const body = r.type === 'part1' ? (c.options || []).map((o, j) => `<button type="button" class="qe-opt" aria-pressed="${qeCorrect(c) === j}" onclick="app.qeSetAnswer('${id}',${j})"><b>${qeLetter(j)}</b><span>${qeEsc(o)}</span></button>`).join('')
                 : r.type === 'part2' ? (c.statements || []).map((s, j) => `<button type="button" class="qe-opt" aria-pressed="${s.answer === true}" onclick="app.qeSetAnswer('${id}',${j})"><b>${s.answer === true ? 'Đ' : s.answer === false ? 'S' : '?'}</b><span>${qeEsc(s.text)}</span></button>`).join('')
-                : `<p class="qe-note">Đáp án: ${qeEsc(c.answer)}</p>`;
+                : `<p class="qe-note">Đáp án: ${qeEsc(r.type === 'part3' ? shortList(c.short).join(' | ') : c.answer)}</p>`;
             return `<p class="qe-stem">${qeEsc(r.type === 'part2' ? c.context : c.question)}</p>${pic(c.image)}${body}${c.explanation ? `<p class="qe-note">Giải thích: ${qeEsc(c.explanation)}</p>` : ''}${pic(c.explanationImage)}`;
         }
 
@@ -5612,7 +5672,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             let hit = false;
             (this.questions || []).forEach((q, n) => {
                 const it = q._row === row.id && items[q._i || 0];
-                if (!it || it.k !== (q.statements ? 'part2' : 'part1')) return;
+                if (!it || it.k !== (q.statements ? 'part2' : q.short != null ? 'part3' : 'part1')) return;
                 this.questions[n] = { ...this.prepareQuestionData(it.q), _row: row.id, _i: q._i, _s: q._s, _l: q._l };
                 delete this.userAnswers?.[n]; // phương án được xáo lại nên bỏ lựa chọn cũ
                 hit = true;
@@ -6024,7 +6084,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const groups = [
                 ['Toàn bộ', [['all', 'Toàn bộ web (cả máy chủ)']]],
                 ['Môn học', [['subjects', 'Tất cả môn học'], ...subjects.map(x => ['s:' + x.id, x.name])]],
-                ['Đề và bài học', [...Object.entries(QE_PERIOD).map(([k, v]) => ['p:' + k, v]), ['custom', 'Đề tự soạn'], ['random', 'Đề ngẫu nhiên'], ['pdf', 'Đề PDF'], ['lessons', 'Ôn theo bài'], ['essay', 'Tự luận'], ['search', 'Tìm câu hỏi']]],
+                ['Đề và bài học', [...Object.entries(QE_PERIOD).map(([k, v]) => ['p:' + k, v]), ['custom', 'Đề tự soạn'], ['random', 'Đề ngẫu nhiên'], ['pdf', 'Đề PDF'], ['lessons', 'Ôn theo bài'], ['essay', 'Tự luận'], ['part3', 'Trả lời ngắn'], ['search', 'Tìm câu hỏi']]],
                 ['Tiện ích', [['music', 'Nhạc'], ['updates', 'Thông báo cập nhật'], ['report', 'Báo câu sai'], ['study', 'Sổ câu sai và tiến độ'], ['activate', 'Kích hoạt key']]],
                 ['Khám phá', [['kho', 'Toàn bộ Khám phá'], ['kho:play', 'Trò chơi'], ['kho:learn', 'Học sâu'], ['kho:tool', 'Công cụ'], ['kho:focus', 'Tập trung'], ['kho:brain', 'Rèn trí'], ['kho:me', 'Của tôi']]]
             ];
@@ -6175,7 +6235,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
                 this.processFilteredQuestionsIntoSubjectData(filteredItems);
 
-                let allQ = [...this.subjectData.part1, ...this.subjectData.part2];
+                let allQ = [...this.subjectData.part1, ...this.subjectData.part2, ...this.p3()];
                 if (allQ.length === 0) {
                     this.showToast("Giai đoạn này chưa có đề tự soạn.", "info");
                     return;
@@ -6251,7 +6311,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const k = fold(term).trim();
             if (k.length < 2) return this.showToast('Gõ ít nhất 2 chữ để tìm.', 'info');
             this.selectLesson('all_lessons'); // gom cả môn vào subjectData
-            const hit = shuffleArray([...this.subjectData.part1, ...this.subjectData.part2].filter(q => fold(leaves(q)).includes(k))).slice(0, 40);
+            const hit = shuffleArray([...this.subjectData.part1, ...this.subjectData.part2, ...this.p3()].filter(q => fold(leaves(q)).includes(k))).slice(0, 40);
             if (!hit.length) {
                 document.getElementById('viewSubjectModes')?.classList.add('hidden'); document.getElementById('viewExamPeriodHub')?.classList.remove('hidden');
                 return this.showToast(`Không có câu nào chứa "${term.trim()}".`, 'info');
@@ -6262,7 +6322,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
 
         processFilteredQuestionsIntoSubjectData(filteredItems) {
-            this.subjectData = { part1: [], part2: [], essay: {} };  
+            this.subjectData = { part1: [], part2: [], part3: [], essay: {} };  
             
             filteredItems.forEach(item => qeItems(item).forEach(({ k, q, m }, i) => {
                 if (!q || typeof q !== 'object') return;
@@ -6273,7 +6333,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             }));
 
             const countP1 = this.subjectData.part1.length;  
-            const countP2 = this.subjectData.part2.length;  
+            const countP2 = this.subjectData.part2.length, countP3 = this.subjectData.part3.length;  
             const essayModelKeys = Object.keys(this.subjectData.essay);  
             let totalEssayCount = 0;  
             essayModelKeys.forEach(k => totalEssayCount += this.subjectData.essay[k].length);  
@@ -6284,12 +6344,15 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const essayBadge = document.getElementById('countEssayBadge');
             if (p1Badge) p1Badge.innerText = countP1 > 0 ? `${countP1} Câu` : 'Chưa soạn';  
             if (p2Badge) p2Badge.innerText = countP2 > 0 ? `${countP2} Tình huống` : 'Chưa soạn';  
-            if (allBadge) allBadge.innerText = `${countP1 + countP2} Câu`;  
+            if (allBadge) allBadge.innerText = `${countP1 + countP2 + countP3} Câu`;
+            const p3Badge = document.getElementById('countPart3Badge');
+            if (p3Badge) p3Badge.innerText = countP3 > 0 ? `${countP3} Câu` : 'Chưa soạn';  
             if (essayBadge) essayBadge.innerText = totalEssayCount > 0 ? `${totalEssayCount} Thẻ 3D` : 'Chưa soạn';  
 
             this.setCardLockedState('cardModePart1', countP1 === 0);  
             this.setCardLockedState('cardModePart2', countP2 === 0);  
-            this.setCardLockedState('cardModeAll', (countP1 + countP2) === 0);  
+            this.setCardLockedState('cardModeAll', (countP1 + countP2 + countP3) === 0);
+            this.setCardLockedState('cardModePart3', countP3 === 0);  
             this.setCardLockedState('cardModeEssay', totalEssayCount === 0);  
         }
 
@@ -6305,7 +6368,8 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
                 card.classList.remove('opacity-40', 'cursor-not-allowed');  
                 if (cardId === 'cardModePart1') card.onclick = () => this.openQuestionCountSelector('part1');  
                 if (cardId === 'cardModePart2') card.onclick = () => this.openQuestionCountSelector('part2');  
-                if (cardId === 'cardModeAll') card.onclick = () => this.openQuestionCountSelector('all');  
+                if (cardId === 'cardModeAll') card.onclick = () => this.openQuestionCountSelector('all');
+                if (cardId === 'cardModePart3') card.onclick = () => this.openQuestionCountSelector('part3');  
                 if (cardId === 'cardModeEssay') card.onclick = () => this.startEssayMode();  
             }  
         }  
@@ -7100,7 +7164,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             }
         }  
 
-        async openQuestionCountSelector(modeType) {  
+        async openQuestionCountSelector(modeType) { if (modeType === 'part3' && this.mtBlock(...this.subjKeys(this.activeSubject), 'part3')) return;  
             soundEngine.play('click');  
             if (this.mtBlock(...this.subjKeys(this.activeSubject))) return;
             if (!(await this.verifyActivationState())) return;
@@ -7108,7 +7172,8 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             let maxCount = 40;  
             if (modeType === 'part1') maxCount = this.subjectData.part1.length;  
             else if (modeType === 'part2') maxCount = this.subjectData.part2.length;  
-            else if (modeType === 'all') maxCount = this.subjectData.part1.length + this.subjectData.part2.length;  
+            else if (modeType === 'part3') maxCount = this.p3().length;
+            else if (modeType === 'all') maxCount = this.subjectData.part1.length + this.subjectData.part2.length + this.p3().length;  
 
             if (maxCount === 0) {  
                 this.showToast("Chưa có câu hỏi nào.", "info");  
@@ -7125,8 +7190,8 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const pre = document.getElementById('examPresets');
             if (pre) {
                 pre.classList.toggle('hidden', modeType !== 'all');
-                document.getElementById('examPresetList').innerHTML = EXAM_PRESETS.map(([n, a, b, m], i) =>
-                    `<button onclick="app.startPreset(${i})" class="w-full px-5 py-2.5 rounded-2xl liquid-glass text-left morph-btn"><span class="block text-xs font-semibold">${n}</span><span class="block text-[10px] font-mono text-white/70">${a}${b ? ' + ' + b : ''} câu · ${m} phút</span></button>`).join('');
+                document.getElementById('examPresetList').innerHTML = EXAM_PRESETS.map(([n, a, b, m, c0], i) =>
+                    `<button onclick="app.startPreset(${i})" class="w-full px-5 py-2.5 rounded-2xl liquid-glass text-left morph-btn"><span class="block text-xs font-semibold">${n}</span><span class="block text-[10px] font-mono text-white/70">${a}${b ? ' + ' + b : ''}${c0 && this.p3().length ? ' + ' + c0 : ''} câu · ${m} phút</span></button>`).join('');
             }
             this.syncMode();  
             document.getElementById('questionCountModal')?.classList.remove('hidden');  
@@ -7137,7 +7202,8 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             let maxCount = 40;  
             if (this.pendingMode === 'part1') maxCount = this.subjectData.part1.length;  
             else if (this.pendingMode === 'part2') maxCount = this.subjectData.part2.length;  
-            else if (this.pendingMode === 'all') maxCount = this.subjectData.part1.length + this.subjectData.part2.length;  
+            else if (this.pendingMode === 'part3') maxCount = this.p3().length;
+            else if (this.pendingMode === 'all') maxCount = this.subjectData.part1.length + this.subjectData.part2.length + this.p3().length;  
 
             const target = val === 'max' ? maxCount : Math.min(val, maxCount);  
             const inputEl = document.getElementById('customQuestionCountInput');
@@ -7146,11 +7212,11 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
 
         // Đề mô phỏng: bốc đúng số câu từng phần theo EXAM_PRESETS (Phần 1 trước, Phần 2 sau), đồng hồ theo đề, làm ở chế độ Thi
         startPreset(i) {
-            const [, a, b, m] = EXAM_PRESETS[i], pick = (l, n) => shuffleArray(l).slice(0, n);
+            const [, a, b, m, c0] = EXAM_PRESETS[i], c = this.p3().length ? c0 : 0, pick = (l, n) => shuffleArray(l).slice(0, n);
             document.getElementById('questionCountModal')?.classList.add('hidden');
-            this.questions = [...pick(this.subjectData.part1, a), ...pick(this.subjectData.part2, b)];
+            this.questions = [...pick(this.subjectData.part1, a), ...pick(this.subjectData.part2, b), ...pick(this.p3(), c)];
             if (!this.questions.length) return this.showToast('Môn này chưa có câu nào hợp với đề mẫu.', 'info');
-            if (this.questions.length < a + b) this.showToast(`Môn này mới có ${this.questions.length}/${a + b} câu, đề sẽ ngắn hơn.`, 'info');
+            if (this.questions.length < a + b + c) this.showToast(`Môn này mới có ${this.questions.length}/${a + b + c} câu, đề sẽ ngắn hơn.`, 'info');
             this.practice = false;
             this.startMode('all', this.questions.length, true, m, () => this.startPreset(i));
         }
@@ -7211,9 +7277,10 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             if (!isPreBuilt) {
                 let sourcePool = [];  
                 if (selectedMode === 'part1') sourcePool = shuffleArray(this.subjectData.part1).slice(0, limitCount);  
-                else if (selectedMode === 'part2') sourcePool = shuffleArray(this.subjectData.part2).slice(0, limitCount);  
+                else if (selectedMode === 'part2') sourcePool = shuffleArray(this.subjectData.part2).slice(0, limitCount);
+                else if (selectedMode === 'part3') sourcePool = shuffleArray(this.p3()).slice(0, limitCount);  
                 else if (selectedMode === 'all') {  
-                    sourcePool = shuffleArray([...this.subjectData.part1, ...this.subjectData.part2]).slice(0, limitCount);  
+                    sourcePool = shuffleArray([...this.subjectData.part1, ...this.subjectData.part2, ...this.p3()]).slice(0, limitCount);  
                 }  
                 this.questions = sourcePool.map(q => this.prepareQuestionData(q)).filter(Boolean);  
             } else {
@@ -7409,7 +7476,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             const curQNum = document.getElementById('currentQNum');
             const qBadge = document.getElementById('questionBadge');
             if (curQNum) curQNum.innerText = this.currentIndex + 1;  
-            if (qBadge) qBadge.innerText = isPart2 ? `Phần 2 - Câu ${this.currentIndex + 1}` : `Phần 1 - Câu ${this.currentIndex + 1}`;  
+            if (qBadge) qBadge.innerText = isPart2 ? `Phần 2 - Câu ${this.currentIndex + 1}` : q.short != null ? `Phần 3 - Câu ${this.currentIndex + 1}` : `Phần 1 - Câu ${this.currentIndex + 1}`;  
 
             const bookmarkIcon = document.getElementById('bookmarkIcon');  
             if (bookmarkIcon) {
@@ -7476,6 +7543,7 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
                 optionsContainer.appendChild(fragment);
             }  
 
+            if (q.short != null) this.renderShort(q, optionsContainer);
             const explanationBox = document.getElementById('explanationBox');
             const explanationText = document.getElementById('explanationText');
             if (explanationBox && explanationText) {
@@ -7527,6 +7595,44 @@ Công thức đặt giữa hai dấu $, ví dụ $x^2$ hoặc $\\frac{1}{2}$.`;
             if (this.shown(i)) return;
             this.userAnswers[i] = idx;
             if (this.practice) this.grade(i); else soundEngine.play('click');
+            this.renderQuestion();
+        }
+
+        // Trả lời ngắn: bản lưu cũ chưa có part3
+        p3() { return this.subjectData?.part3 || []; }
+
+        // Luyện: gõ xong bấm Kiểm tra (hoặc Enter) mới chấm, chấm xong khóa lại. Thi: lưu ngay khi gõ, Enter sang câu kế.
+        renderShort(q, box) {
+            const i = this.currentIndex, shown = this.shown(i), mine = this.userAnswers[i] ?? '', ok = shown && this.isQuestionCorrect(i);
+            const strip = this.practice && !this.isReviewMode && !this.isSubmitted; // dải Chính xác / Chưa đúng đã báo rồi thì khỏi nhắc lại
+            box.innerHTML = `<div class="flex items-stretch gap-2">
+                    <input id="shortIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-label="Đáp án của bạn" placeholder="Nhập đáp án" value="${escapeHtml(shown ? mine : DRAFT.get(q) ?? mine)}" ${shown ? 'disabled' : ''} class="flex-1 min-w-0 px-5 py-3.5 rounded-2xl text-sm font-semibold text-white placeholder-white/40 outline-none border ${shown ? (ok ? 'bg-green-500/30 border-green-400' : 'bg-red-500/30 border-red-400') : 'liquid-glass-strong border-white/20 focus:border-white/60'}">
+                    ${!shown && this.practice ? '<button type="button" id="shortGo" class="px-6 rounded-2xl bg-white text-black text-xs font-semibold morph-btn">Kiểm tra</button>' : ''}
+                </div>
+                ${shown ? `<p class="p-4 rounded-2xl liquid-glass text-sm text-white/90">${strip ? '' : (ok ? 'Chính xác. ' : mine ? 'Chưa đúng. ' : 'Bạn chưa trả lời. ')}Đáp án: <b class="text-white">${escapeHtml(shortList(q.short).join(' hoặc '))}</b></p>`
+                    : `<p class="text-[11px] text-white/60 font-light">${this.practice ? 'Gõ xong bấm Kiểm tra hoặc Enter.' : 'Đáp án tự lưu khi bạn gõ.'} Chỉ cần số hoặc vài chữ, đơn vị có thể bỏ.</p>`}`;
+            if (shown) return;
+            const el = box.querySelector('#shortIn');
+            el.oninput = () => this.typeShort(q, el.value);
+            el.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); this.practice ? this.checkShort() : this.nextQuestion(); } };
+            box.querySelector('#shortGo')?.addEventListener('click', () => this.checkShort());
+            if (matchMedia('(pointer: fine)').matches) el.focus({ preventScroll: true }); // điện thoại không tự bật bàn phím mỗi lần sang câu
+        }
+
+        typeShort(q, v) {
+            const i = this.currentIndex;
+            if (this.practice) return void DRAFT.set(q, v);
+            if (v.trim()) this.userAnswers[i] = v; else delete this.userAnswers[i];
+            clearTimeout(this.shortT); // lưu và vẽ lại bảng câu sau khi ngừng gõ, không lưu mỗi phím
+            this.shortT = setTimeout(() => { this.updateProgressBar(); this.renderPalette(); this.saveLocalStorage(); }, 400);
+        }
+
+        checkShort() {
+            const i = this.currentIndex, v = document.getElementById('shortIn')?.value.trim();
+            if (this.shown(i)) return;
+            if (!v) return this.showToast('Hãy nhập đáp án trước.', 'info');
+            this.userAnswers[i] = v;
+            this.grade(i);
             this.renderQuestion();
         }
 
@@ -8081,6 +8187,12 @@ html.p2 #kx,html.p2 #kx *,html.p2 .kx-mini *{animation:none!important;transition
 .rl-chip.on{background:#fff!important;color:#000!important}
 html.p2 .kx-rl{animation:none}
 #rlModal>div{max-height:92vh;overflow-y:auto}
+/* thẻ tự luận: hai mặt xếp chồng trong một ô lưới nên thẻ cao theo mặt dài nhất (câu dài + ảnh không còn tràn ra ngoài thẻ) */
+#postcardInner{display:grid}
+#postcardInner>div{position:relative!important;inset:auto!important;grid-area:1/1;height:auto!important}
+/* năm thẻ chế độ ôn (có Trả lời ngắn): 5 cột trên màn rất rộng, 3 cột trên màn vừa */
+@media (min-width:1440px){#viewSubjectModes>.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (min-width:1024px) and (max-width:1439px){#viewSubjectModes>.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style>
 <script>
@@ -8502,7 +8614,7 @@ async function shareCard(title, big, unit) {
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2; x.strokeRect(48, 48, 984, 984);
     x.fillStyle = '#fff'; x.textAlign = 'center';
     const text = (s, y, font) => { x.font = font; x.fillText(String(s), 540, y, 900); };
-    text($('[data-t="brand"]')?.textContent.trim() || 'Lil Lão', 170, 'italic 64px "Instrument Serif", serif');
+    text($('[data-t="brand"]')?.textContent.trim() || 'Thon Côn Mìu', 170, 'italic 64px "Instrument Serif", serif');
     text(title, 370, '500 44px "Be Vietnam Pro", sans-serif');
     text(big, 660, 'italic 270px "Instrument Serif", serif');
     text(unit, 750, '400 40px "Be Vietnam Pro", sans-serif');
@@ -10070,7 +10182,7 @@ feat('pairs', 'brain', 'puzzle-piece', 'Lật hình tìm cặp', 'Nhớ vị tr�
     run();
 });
 
-// ----- Của tôi: hồ sơ, nhiệm vụ, mìu -----
+// ----- Của tôi: hồ sơ, nhiệm vụ, mèo Mìu -----
 feat('profile', 'me', 'id-badge', 'Hồ sơ và huy hiệu', 'Cấp độ, chuỗi ngày, bộ huy hiệu', c => {
     checkBadges(); save();
     const xp = gm.s.xp || 0, L = gm.lvl(), lo = 50 * (L - 1) ** 2, hi = 50 * L * L;
@@ -10101,7 +10213,7 @@ feat('quests', 'me', 'gift', 'Nhiệm vụ và phần thưởng', 'Ba việc m�
 const GIFTS = [[5, 'vòng cổ chuông'], [15, 'nơ'], [30, 'kính'], [50, 'vương miện']];
 function miuSVG(mood, fed) {
     const eyes = mood === 'sleep' ? '<path d="M70 93q8 7 16 0M114 93q8 7 16 0"/>' : mood === 'happy' ? '<path d="M70 96q8-11 16 0M114 96q8-11 16 0"/>' : '<circle cx="78" cy="93" r="6" fill="#fff"/><circle cx="122" cy="93" r="6" fill="#fff"/>';
-    return `<svg viewBox="0 0 200 200" style="width:13rem;height:13rem" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="mìu">
+    return `<svg viewBox="0 0 200 200" style="width:13rem;height:13rem" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mèo Mìu">
         <path d="M62 148q-14 32 6 42h64q20-10 6-42"/><path d="M138 188q36 2 32-28q-2-14-14-10"/>
         <path d="M52 80L46 32l34 22q20-7 40 0l34-22-6 48q10 16 8 34-4 36-56 38-52-2-56-38-2-18 8-34z" fill="#0c0c0c"/>
         ${eyes}<path d="M96 104h8l-4 5z" fill="#fff"/><path d="${mood === 'hungry' ? 'M90 122q10-9 20 0' : 'M88 114q6 8 12 0q6 8 12 0'}"/>
@@ -10111,7 +10223,7 @@ function miuSVG(mood, fed) {
         ${fed >= 30 ? '<circle cx="78" cy="93" r="15"/><circle cx="122" cy="93" r="15"/><path d="M93 93h14"/>' : ''}
         ${fed >= 50 ? '<path d="M78 40l3-24 11 14 8-22 8 22 11-14 3 24q-22-6-44 0z" fill="#fff"/>' : ''}</svg>`;
 }
-feat('pet', 'me', 'cat', 'Nuôi mìu', 'Học để kiếm cá, cho Mìu ăn, mở đồ mới', c => {
+feat('pet', 'me', 'cat', 'Nuôi mèo Mìu', 'Học để kiếm cá, cho Mìu ăn, mở đồ mới', c => {
     const paint = say => {
         const h = new Date().getHours(), mood = h >= 23 || h < 5 ? 'sleep' : Date.now() - S.pet.last > 86400000 ? 'hungry' : 'happy';
         const next = GIFTS.find(([n]) => S.pet.fed < n);
